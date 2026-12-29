@@ -6,6 +6,7 @@ import {
   MAX_FAMILY,
   OPEN_GAME_ID,
   availableSeats,
+  getGame,
   getZone,
   totalFor,
   type FamilyMember,
@@ -92,11 +93,24 @@ const AUTO_NOTICE_MS = 1100
 const STORAGE_KEY = 'senior-booking-v1'
 const EMPTY_BOOKING = { gameId: null, count: null, zone: null, seats: [], recipientId: 'self' }
 
+/** 저장 형식이 바뀌었거나 망가진 표는 화면을 멈추게 하므로 버린다. */
+function isReadableTicket(t: Ticket | null) {
+  return (
+    !!t &&
+    !!getGame(t.gameId) &&
+    !!getZone(t.zone) &&
+    Array.isArray(t.seats) &&
+    t.seats.length > 0 &&
+    t.seats.every((seat) => typeof seat === 'string') &&
+    typeof t.total === 'number'
+  )
+}
+
 function readSaved(): Partial<SavedState> {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as SavedState | null
     if (!saved || !Array.isArray(saved.family) || !Array.isArray(saved.tickets)) return {}
-    return saved
+    return { ...saved, tickets: saved.tickets.filter(isReadableTicket) }
   } catch {
     return {}
   }
