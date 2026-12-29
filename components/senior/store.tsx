@@ -115,6 +115,11 @@ function goTo(s: AppState, to: ScreenId): AppState {
   return { ...s, screen: to, history: [...s.history, s.screen] }
 }
 
+/** 가족으로 보고 있지만 등록된 가족이 없는 상태. 본인이나 등록된 가족만 결제하므로 예매로 보내지 않는다. */
+function isUnregisteredFamily(s: AppState) {
+  return s.viewMode === 'family' && s.family.length === 0
+}
+
 function pickSeats(s: AppState, zoneId: ZoneId, count: number) {
   const zone = getZone(zoneId)
   return zone ? availableSeats(zone, s.tickets).slice(0, count) : []
@@ -217,6 +222,7 @@ function useSeniorState() {
 
       startBooking: () =>
         setState((s) => {
+          if (isUnregisteredFamily(s)) return goTo(s, '2')
           if (s.registration === 'done') return goTo(s, '5')
           return goTo({ ...s, afterFamily: '5' }, s.registration === 'waiting' ? '3-1' : '3')
         }),
@@ -274,7 +280,10 @@ function useSeniorState() {
           tickets: s.tickets.map((t) => (t.recipientId === id ? { ...t, recipientId: 'self' } : t)),
           viewMode: s.family.length <= 1 ? 'senior' : s.viewMode,
         })),
-      finishFamily: () => setState((s) => goTo({ ...s, overlay: null }, s.afterFamily)),
+      finishFamily: () =>
+        setState((s) =>
+          goTo({ ...s, overlay: null }, isUnregisteredFamily(s) ? '2' : s.afterFamily),
+        ),
 
       setViewMode: (viewMode: 'senior' | 'family') => {
         setState((s) => ({
