@@ -1,0 +1,101 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+import type { ScreenId } from '@/lib/senior-data'
+import { OverlayLayer } from './overlays'
+import { HelpBar, Progress, Shortcuts, TopNav } from './shell'
+import { SeniorProvider, useSenior } from './store'
+import { LotteAppScreen } from './screens/s01-lotte-app'
+import { HomeScreen } from './screens/s02-home'
+import { RegisterScreen } from './screens/s03-register'
+import { ProxyScreen } from './screens/s03-proxy'
+import { FamilyScreen } from './screens/s04-family'
+import { GamesScreen } from './screens/s05-games'
+import { CountScreen } from './screens/s06-count'
+import { ZoneScreen } from './screens/s06-zone'
+import { SeatsScreen } from './screens/s06-seats'
+import { ConfirmScreen } from './screens/s07-confirm'
+import { DoneScreen } from './screens/s08-done'
+import { MyTicketsScreen } from './screens/s08-my-tickets'
+import { TicketScreen } from './screens/s08-ticket'
+import { PhoneScreen } from './screens/s09-phone'
+import { BoxOfficeScreen } from './screens/s10-box-office'
+import { AskScreen } from './screens/s11-ask'
+
+const SCREEN_COMPONENTS: Record<ScreenId, () => React.ReactNode> = {
+  '1': LotteAppScreen,
+  '2': HomeScreen,
+  '3': RegisterScreen,
+  '3-1': ProxyScreen,
+  '4': FamilyScreen,
+  '5': GamesScreen,
+  '6-1': CountScreen,
+  '6-2': ZoneScreen,
+  '6-3': SeatsScreen,
+  '7': ConfirmScreen,
+  '8': DoneScreen,
+  '8-1': MyTicketsScreen,
+  '8-2': TicketScreen,
+  '9': PhoneScreen,
+  '10': BoxOfficeScreen,
+  '11': AskScreen,
+}
+
+const HELP_SCREENS: ScreenId[] = [
+  '2',
+  '3',
+  '3-1',
+  '4',
+  '5',
+  '6-1',
+  '6-2',
+  '6-3',
+  '7',
+  '8',
+  '8-1',
+  '8-2',
+]
+
+function Phone() {
+  const { state } = useSenior()
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const first = useRef(true)
+
+  useEffect(() => {
+    const el = scrollRef.current
+    if (!el) return
+    el.scrollTop = 0
+    if (first.current) {
+      first.current = false
+      return
+    }
+    el.querySelector<HTMLElement>('[data-screen-title]')?.focus({ preventScroll: true })
+  }, [state.screen])
+
+  const Screen = SCREEN_COMPONENTS[state.screen]
+  const showNav = state.screen !== '1'
+  const showHelp = HELP_SCREENS.includes(state.screen)
+
+  return (
+    <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-background lg:h-[860px] lg:max-h-[calc(100dvh-3rem)] lg:max-w-[430px] lg:rounded-[40px] lg:border-8 lg:border-foreground">
+      {showNav && <TopNav />}
+      <main ref={scrollRef} className="flex-1 overflow-x-hidden overflow-y-auto">
+        <Progress screen={state.screen} />
+        <Screen key={state.screen} />
+      </main>
+      {showHelp && <HelpBar />}
+      <OverlayLayer />
+    </div>
+  )
+}
+
+export function SeniorApp() {
+  return (
+    <SeniorProvider>
+      <div className="flex min-h-dvh items-center justify-center gap-10 lg:bg-primary lg:p-6">
+        <Shortcuts />
+        <Phone />
+      </div>
+    </SeniorProvider>
+  )
+}

@@ -1,0 +1,171 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --font-sans: var(--font-noto-kr), 'Noto Sans KR', sans-serif;
+  --font-mono: var(--font-ascii), 'VT323', ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-meme: var(--meme);
+  --color-meme-foreground: var(--meme-foreground);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.875rem;
+
+  /* 남색 #0B2147 · 주황 #FF7A1A · 크림 #FFF8EC · 글자 #1A1A1A · 흰색 · 취소 빨강 #B3261E */
+  --background: #fff8ec;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #0b2147;
+  --primary-foreground: #ffffff;
+  --secondary: #fff8ec;
+  --secondary-foreground: #0b2147;
+  --muted: #fff8ec;
+  --muted-foreground: #1a1a1a;
+  --accent: #ff7a1a;
+  --accent-foreground: #0b2147;
+  --destructive: #b3261e;
+  --border: #0b2147;
+  --input: #0b2147;
+  --ring: #ff7a1a;
+  --meme: #0b2147;
+  --meme-foreground: #fff8ec;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  body {
+    @apply bg-primary text-foreground font-sans;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* 움직임은 세 곳에만: 58,291명 지우기, 도장 찍기, 봉다리 부풀기 */
+@keyframes strike-through {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes stamp-slam {
+  0% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes show-now {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes hide-now {
+  to {
+    opacity: 0;
+  }
+}
+
+.queue-strike {
+  position: relative;
+  display: inline-block;
+}
+.queue-strike::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: 52%;
+  height: 6px;
+  background: var(--foreground);
+  transform-origin: left center;
+  animation: strike-through 0.35s ease-out 0.15s both;
+}
+.queue-zero {
+  animation: pop-in 0.25s ease-out 0.5s both;
+}
+.stamp-slam {
+  animation: stamp-slam 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.bag-stage-1 {
+  animation: hide-now 0s linear 0.33s forwards;
+}
+.bag-stage-2 {
+  opacity: 0;
+  animation:
+    show-now 0s linear 0.33s forwards,
+    hide-now 0s linear 0.66s forwards;
+}
+.bag-stage-3 {
+  opacity: 0;
+  animation: show-now 0s linear 0.66s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .queue-strike::after,
+  .queue-zero,
+  .stamp-slam {
+    animation: none;
+  }
+  .bag-stage-1,
+  .bag-stage-2 {
+    display: none;
+  }
+  .bag-stage-3 {
+    opacity: 1;
+    animation: none;
+  }
+}
