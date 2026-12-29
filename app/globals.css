@@ -6,6 +6,10 @@
   --font-sans: var(--font-noto-kr), 'Noto Sans KR', sans-serif;
   --font-mono: var(--font-ascii), 'VT323', ui-monospace, monospace;
 
+  /* 본문 22px, 강조 26px. 휴대폰에서 직접 보고 기본값(20px, 24px)보다 키웠다. */
+  --text-xl: 1.375rem;
+  --text-2xl: 1.625rem;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

@@ -115,7 +115,7 @@ export function ScreenTitle({ children, sub }: { children: React.ReactNode; sub?
       <h1
         data-screen-title
         tabIndex={-1}
-        className="text-balance text-[28px] font-black leading-tight text-primary outline-none"
+        className="text-balance text-[30px] font-black leading-tight text-primary outline-none"
       >
         {children}
       </h1>
