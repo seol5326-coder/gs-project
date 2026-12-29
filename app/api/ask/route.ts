@@ -1,5 +1,6 @@
 import { ASK_MAX_LENGTH } from '@/lib/senior-data'
 import { GUIDE, UNKNOWN_MARK } from './guide'
+import { takeTurn } from './limit'
 
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/interactions'
 const MODEL = 'gemini-3.5-flash-lite'
@@ -32,23 +33,31 @@ export async function POST(request: Request) {
     return unavailable()
   }
 
+  const who = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown'
+  if (!takeTurn(who)) return unavailable()
+
   try {
-    const res = await fetch(ENDPOINT, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey,
-        'Api-Revision': '2026-05-20',
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        system_instruction: GUIDE,
-        input: maskNumbers(question),
-        store: false,
-        generation_config: { thinking_level: 'minimal', max_output_tokens: 400 },
-      }),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    })
+    const signal = AbortSignal.timeout(TIMEOUT_MS)
+    const send = () =>
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey,
+          'Api-Revision': '2026-05-20',
+        },
+        body: JSON.stringify({
+          model: MODEL,
+          system_instruction: GUIDE,
+          input: maskNumbers(question),
+          store: false,
+          generation_config: { thinking_level: 'minimal', max_output_tokens: 400 },
+        }),
+        signal,
+      })
+    // 503은 Google이 잠깐 붐빌 때 온다. 한 번만 다시 보낸다.
+    let res = await send()
+    if (res.status === 503) res = await send()
     if (!res.ok) {
       console.error(`Gemini 응답 오류: ${res.status}`)
       return unavailable()

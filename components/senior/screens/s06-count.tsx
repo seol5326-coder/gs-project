@@ -38,7 +38,7 @@ export function CountScreen() {
             aria-pressed={state.count === o.count}
             className="flex flex-col overflow-hidden rounded-3xl border-4 border-primary bg-card text-left hover:bg-background"
           >
-            <div className="flex items-center gap-4 bg-meme px-4 py-4 text-meme-foreground">
+            <div data-meme className="flex items-center gap-4 bg-meme px-4 py-4 text-meme-foreground">
               <Ascii art={o.art} className="text-3xl" />
               <span className="text-xl font-black">“{o.meme}”</span>
             </div>

@@ -20,7 +20,7 @@ export function LotteAppScreen() {
         <ExampleTag />
       </div>
 
-      <figure className="flex flex-col items-center gap-2 bg-meme px-4 py-8 text-center text-meme-foreground">
+      <figure data-meme className="flex flex-col items-center gap-2 bg-meme px-4 py-8 text-center text-meme-foreground">
         <Ascii art={SCOREBOARD_EDGE} className="text-xl" />
         <p className="text-[132px] font-black leading-none tracking-tighter">마!</p>
         <Ascii art={SCOREBOARD_EDGE} className="text-xl" />

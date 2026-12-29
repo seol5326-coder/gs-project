@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ScreenId } from '@/lib/senior-data'
 import { OverlayLayer } from './overlays'
 import { HelpBar, Progress, Shortcuts, TopNav } from './shell'
@@ -62,6 +62,12 @@ function Phone() {
   const first = useRef(true)
   const lastPressed = useRef<HTMLElement | null>(null)
   const blocked = state.overlay !== null
+  const [memeHidden, setMemeHidden] = useState(false)
+
+  // 시니어 확인용: 주소에 ?meme=off를 붙이면 짤과 밈 문장을 가린다. 새로고침해도 주소에 남는다.
+  useEffect(() => {
+    setMemeHidden(new URLSearchParams(window.location.search).get('meme') === 'off')
+  }, [])
 
   // 알림창이 닫히면 누르던 버튼으로 돌아간다. 화면이 바뀌었으면 아래에서 새 화면의 제목으로 간다.
   useEffect(() => {
@@ -89,7 +95,10 @@ function Phone() {
   const showHelp = HELP_SCREENS.includes(state.screen)
 
   return (
-    <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-background lg:h-[860px] lg:max-h-[calc(100dvh-3rem)] lg:max-w-[430px] lg:rounded-[40px] lg:border-8 lg:border-foreground">
+    <div
+      data-meme-hidden={memeHidden || undefined}
+      className="relative flex h-dvh w-full flex-col overflow-hidden bg-background lg:h-[860px] lg:max-h-[calc(100dvh-3rem)] lg:max-w-[430px] lg:rounded-[40px] lg:border-8 lg:border-foreground"
+    >
       {/* 알림창이 떠 있는 동안 키보드와 화면 낭독기가 뒤쪽 버튼으로 가지 못하게 한다. */}
       <div
         inert={blocked}

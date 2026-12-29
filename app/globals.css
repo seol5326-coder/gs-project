@@ -6,6 +6,10 @@
   --font-sans: var(--font-noto-kr), 'Noto Sans KR', sans-serif;
   --font-mono: var(--font-ascii), 'VT323', ui-monospace, monospace;
 
+  /* 본문 22px, 강조 26px. 휴대폰에서 직접 보고 기본값(20px, 24px)보다 키웠다. */
+  --text-xl: 1.375rem;
+  --text-2xl: 1.625rem;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -167,5 +171,21 @@
   .bag-stage-3 {
     opacity: 1;
     animation: none;
+  }
+}
+
+/* 시니어 확인용(?meme=off): 짤이 있던 자리는 그대로 두고 내용만 가린다. 버튼으로 보이지 않게 회색으로 덮는다. */
+@layer base {
+  [data-meme-hidden] [data-meme] {
+    position: relative;
+    visibility: hidden;
+  }
+  [data-meme-hidden] [data-meme]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    visibility: visible;
+    border-radius: inherit;
+    background: #c4c4c4;
   }
 }

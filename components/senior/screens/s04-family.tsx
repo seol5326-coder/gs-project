@@ -23,7 +23,7 @@ export function FamilyScreen() {
 
   return (
     <ScreenBody>
-      <figure className="flex flex-col gap-2 rounded-2xl bg-meme p-3 text-center text-meme-foreground">
+      <figure data-meme className="flex flex-col gap-2 rounded-2xl bg-meme p-3 text-center text-meme-foreground">
         <div className="flex gap-2">
           <Panel art={HAND_BALL} line="아 주라!" desc="첫째 칸: 사람이 공을 건네요" />
           <Panel art={HAND_TICKET} line="어무이 주라!" desc="둘째 칸: 사람이 표를 건네요" />

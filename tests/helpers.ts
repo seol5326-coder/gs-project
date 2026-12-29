@@ -63,7 +63,7 @@ export async function enterHome(page: Page) {
 }
 
 /** 저장된 내용이 있는 상태로 앱을 열어 홈까지 간다. null이면 처음 온 사용자다. */
-export async function openHome(page: Page, saved: Partial<Saved> | null = {}) {
+export async function openHome(page: Page, saved: Partial<Saved> | null = {}, path = '/') {
   if (saved) {
     await page.addInitScript(
       ([key, value]) => {
@@ -72,7 +72,7 @@ export async function openHome(page: Page, saved: Partial<Saved> | null = {}) {
       [STORAGE_KEY, JSON.stringify({ ...REGISTERED, ...saved })],
     )
   }
-  await page.goto('/')
+  await page.goto(path)
   await enterHome(page)
 }
 
@@ -139,10 +139,10 @@ export async function expectReadable(page: Page) {
 }
 
 /** 예매와 표 화면을 차례로 지나며 화면마다 check를 부른다. */
-export async function walkThrough(page: Page, check: (page: Page) => Promise<void>) {
-  await page.goto('/')
+export async function walkThrough(page: Page, check: (page: Page) => Promise<void>, path = '/') {
+  await page.goto(path)
   await check(page)
-  await openHome(page, null)
+  await openHome(page, null, path)
   await check(page)
   await button(page, '매표소 안내').click()
   await check(page)

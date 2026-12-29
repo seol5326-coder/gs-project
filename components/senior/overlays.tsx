@@ -37,15 +37,19 @@ function NoticeCard({
   plain,
   children,
   tone = 'default',
+  titleIsPlain = false,
 }: {
   meme: string
   plain?: React.ReactNode
   children?: React.ReactNode
   tone?: 'default' | 'danger'
+  /** 제목이 밈이 아니라 꼭 읽어야 하는 안내라서, 짤을 가려도 남긴다. */
+  titleIsPlain?: boolean
 }) {
   return (
     <div className="flex w-full flex-col gap-4 overflow-hidden rounded-3xl border-4 border-primary bg-card">
       <p
+        data-meme={titleIsPlain ? undefined : true}
         className={cn(
           'px-5 py-6 text-center text-2xl font-black leading-snug text-balance',
           tone === 'danger' ? 'bg-destructive text-primary-foreground' : 'bg-meme text-meme-foreground',
@@ -65,8 +69,8 @@ function NoticeCard({
 function QueueNotice() {
   return (
     <div className="flex w-full flex-col items-center gap-4 rounded-3xl border-4 border-primary bg-card px-5 py-8 text-center">
-      <p className="text-xl font-bold">앞에 기다리는 사람</p>
-      <p className="flex flex-col items-center gap-1">
+      <p data-meme className="text-xl font-bold">앞에 기다리는 사람</p>
+      <p data-meme className="flex flex-col items-center gap-1">
         <span className="queue-strike text-4xl font-black text-foreground" aria-hidden="true">
           58,291명
         </span>
@@ -83,14 +87,14 @@ function QueueNotice() {
 function BagNotice() {
   return (
     <div className="flex w-full flex-col items-center gap-4 rounded-3xl border-4 border-primary bg-meme px-5 py-8 text-center text-meme-foreground">
-      <div className="relative h-40 w-52" aria-hidden="true">
+      <div data-meme className="relative h-40 w-52" aria-hidden="true">
         {BAG_STAGES.map((stage, i) => (
           <div key={i} className={cn('absolute inset-x-0 bottom-0 flex justify-center', `bag-stage-${i + 1}`)}>
             <Ascii art={stage} className="text-2xl" />
           </div>
         ))}
       </div>
-      <p className="text-2xl font-black">봉다리에 바람 넣는 중</p>
+      <p data-meme className="text-2xl font-black">봉다리에 바람 넣는 중</p>
       <p className="text-xl">결제하고 있어요. 잠시만 기다려 주세요</p>
     </div>
   )
@@ -131,6 +135,7 @@ export function OverlayLayer() {
       return (
         <Backdrop label="동의 완료 안내">
           <NoticeCard
+            titleIsPlain
             meme="부모님이 동의했어요"
             plain={`${SENIOR.name} 님의 시니어 등록을 마쳤어요`}
           >
@@ -207,6 +212,7 @@ export function OverlayLayer() {
       return (
         <Backdrop label="전화 상담 시간 안내">
           <NoticeCard
+            titleIsPlain
             meme="지금은 전화 상담 시간이 아니에요"
             plain={
               <>

@@ -13,7 +13,7 @@ export function MyTicketsScreen() {
 
   return (
     <ScreenBody>
-      <figure className="rounded-2xl border-4 border-meme-foreground bg-meme p-1">
+      <figure data-meme className="rounded-2xl border-4 border-meme-foreground bg-meme p-1">
         <div className="rounded-xl border-2 border-meme-foreground px-4 py-5 text-center text-meme-foreground">
           <p className="text-2xl font-black leading-snug text-balance">
             {empty ? '1화부터 없는 이야기' : '이것은 내가 직관러가 되기까지의 이야기다'}
@@ -39,7 +39,7 @@ export function MyTicketsScreen() {
                   onClick={() => actions.openTicket(t.id)}
                   className="flex w-full items-stretch overflow-hidden rounded-2xl border-2 border-primary bg-card text-left hover:bg-background"
                 >
-                  <span className="flex w-20 shrink-0 flex-col items-center justify-center bg-primary px-2 text-center text-primary-foreground">
+                  <span data-meme className="flex w-20 shrink-0 flex-col items-center justify-center bg-primary px-2 text-center text-primary-foreground">
                     <span className="text-xl">제</span>
                     <span className="text-3xl font-black">{i + 1}</span>
                     <span className="text-xl">화</span>

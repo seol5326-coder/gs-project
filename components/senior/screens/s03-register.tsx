@@ -13,7 +13,7 @@ export function RegisterScreen() {
       <MemeCard art={BUTTON_PRESS} line={<span className="text-5xl">딸깍!</span>}>
         <span className="sr-only">손가락이 커다란 버튼을 누르는 그림</span>
       </MemeCard>
-      <div className="-mt-2 flex flex-col gap-1 rounded-2xl bg-meme px-4 py-3 text-center text-meme-foreground">
+      <div data-meme className="-mt-2 flex flex-col gap-1 rounded-2xl bg-meme px-4 py-3 text-center text-meme-foreground">
         <p className="text-2xl font-black">이게 끝이라고?</p>
         <p className="text-xl">네. 등록은 한 번만 하면 돼요</p>
       </div>

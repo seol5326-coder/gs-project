@@ -13,7 +13,7 @@ export function HomeScreen() {
 
   return (
     <ScreenBody>
-      <div className="rounded-2xl bg-meme p-4">
+      <div data-meme className="rounded-2xl bg-meme p-4">
         <Maegi
           mood={familyMode ? 'cheer' : 'default'}
           say={familyMode ? '효도하러 왔나! 표는 니가 끊어라.' : '오셨능교! 자리 봐 놨심더. 앉기만 하이소.'}
