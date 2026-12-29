@@ -26,27 +26,27 @@ function Grape({
   label,
   onPress,
   pressed,
-  ariaLabel,
+  spokenLabel,
 }: {
   state: SeatState
   label: string
   onPress: () => void
   pressed: boolean
-  ariaLabel: string
+  spokenLabel: string
 }) {
   return (
     <button
       type="button"
       onClick={onPress}
       aria-pressed={pressed}
-      aria-label={ariaLabel}
       className={cn(
-        'flex size-12 shrink-0 items-center justify-center rounded-full border-[3px] font-black transition-colors',
-        label.length > 1 ? 'text-base' : 'text-xl',
+        'relative flex aspect-square max-w-12 min-w-0 flex-1 items-center justify-center rounded-full border-[3px] text-[20px] font-black whitespace-nowrap transition-colors',
+        label.length > 1 && 'tracking-tighter',
         SEAT_STYLE[state],
       )}
     >
-      {label}
+      <span aria-hidden="true">{label}</span>
+      <span className="sr-only">{spokenLabel}</span>
     </button>
   )
 }
@@ -59,14 +59,14 @@ function Legend() {
     { state: 'family', mark: '가족' },
   ]
   return (
-    <ul aria-label="자리 표시 설명" className="grid grid-cols-2 gap-2">
+    <ul aria-label="자리 표시 설명" className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-2">
       {items.map((i) => (
         <li key={i.state} className="flex items-center gap-2 text-xl">
           <span
             aria-hidden="true"
             className={cn(
-              'flex size-10 shrink-0 items-center justify-center rounded-full border-[3px] font-black',
-              i.mark.length > 1 ? 'text-sm' : 'text-lg',
+              'flex size-[48px] shrink-0 items-center justify-center rounded-full border-[3px] text-[20px] font-black whitespace-nowrap',
+              i.mark.length > 1 && 'tracking-tighter',
               SEAT_STYLE[i.state],
             )}
           >
@@ -128,21 +128,23 @@ export function SeatsScreen() {
 
       <Legend />
 
-      <section aria-label={`${zone.id}구역 좌석표`} className="flex flex-col items-center">
+      {/* 좌석표는 그림이라 px로 그리고, 화면이 좁으면 자리와 엇갈림 폭을 줄여 잘리지 않게 한다. */}
+      <section aria-label={`${zone.id}구역 좌석표`} className="-mx-2 flex flex-col items-center">
         <div aria-hidden="true" className="relative flex h-14 w-full items-end justify-center">
           <span className="h-12 w-3 -rotate-12 rounded-full bg-primary" />
           <span className="absolute bottom-6 left-1/2 ml-2 h-9 w-16 rotate-[-18deg] rounded-[0_100%_0_100%] border-[3px] border-primary bg-accent" />
         </div>
-        <div className="flex flex-col gap-1.5 rounded-t-[48px] rounded-b-[120px] border-4 border-primary bg-background px-2 pt-4 pb-10">
+        <div className="w-full max-w-[372px] rounded-t-[48px] rounded-b-[96px] border-4 border-primary bg-background px-2 pt-4 pb-12">
+          <div className="@container flex flex-col gap-1.5">
           {Array.from({ length: ROWS }, (_, r) => {
             const row = r + 1
             const even = row % 2 === 0
             return (
               <div key={row} role="group" aria-label={`${row}열`} className="flex items-center gap-1">
-                <span aria-hidden="true" className="w-9 shrink-0 text-right text-lg font-bold whitespace-nowrap">
+                <span aria-hidden="true" className="w-[42px] shrink-0 text-right text-[20px] tracking-tighter font-bold whitespace-nowrap">
                   {row}열
                 </span>
-                <div className={cn('flex gap-1.5', even ? 'pl-[27px]' : 'pr-[27px]')}>
+                <div className={cn('flex min-w-0 flex-1 gap-1', even ? 'pl-[clamp(0px,100cqw-302px,26px)]' : 'pr-[clamp(0px,100cqw-302px,26px)]')}>
                   {Array.from({ length: SEATS_PER_ROW }, (_, n) => {
                     const id = `${row}-${n + 1}`
                     const s = seatState(id)
@@ -153,7 +155,7 @@ export function SeatsScreen() {
                         state={s}
                         label={label}
                         pressed={s === 'mine' || s === 'family'}
-                        ariaLabel={`${seatLabel(id)}, ${SEAT_WORD[s]}`}
+                        spokenLabel={`${seatLabel(id)}, ${SEAT_WORD[s]}`}
                         onPress={() => press(id)}
                       />
                     )
@@ -162,10 +164,12 @@ export function SeatsScreen() {
               </div>
             )
           })}
+          </div>
         </div>
       </section>
 
-      <div className="sticky bottom-0 -mx-4 mt-2 flex flex-col gap-3 border-t-2 border-primary bg-card px-4 pt-3 pb-4">
+      {/* 화면이 낮거나 글자가 크면 좌석표를 덮지 않도록 고정하지 않는다. */}
+      <div className="bottom-0 [@media(min-height:40rem)]:sticky -mx-4 mt-2 flex flex-col gap-3 border-t-2 border-primary bg-card px-4 pt-3 pb-4">
         {done && (
           <p
             key={picked.join('|')}

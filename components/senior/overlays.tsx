@@ -6,6 +6,9 @@ import { useSenior } from './store'
 import { Ascii, BigButton } from './ui'
 import { cn } from '@/lib/utils'
 
+/** 알림창은 한 번에 하나만 뜬다. 열리면 낭독기가 이 글을 함께 읽는다. */
+const NOTICE_TEXT_ID = 'notice-text'
+
 function Backdrop({
   children,
   label,
@@ -20,10 +23,11 @@ function Backdrop({
       role={live ? 'status' : 'dialog'}
       aria-modal={live ? undefined : true}
       aria-label={label}
+      aria-describedby={live ? undefined : NOTICE_TEXT_ID}
       aria-live={live ? 'assertive' : undefined}
-      className="absolute inset-0 z-50 flex items-center justify-center overflow-y-auto bg-foreground/70 p-4"
+      className="absolute inset-0 z-50 flex overflow-y-auto bg-foreground/70 p-4"
     >
-      {children}
+      <div className="m-auto w-full">{children}</div>
     </div>
   )
 }
@@ -49,7 +53,9 @@ function NoticeCard({
       >
         {meme}
       </p>
-      <div className="px-5 text-center text-xl font-bold leading-relaxed text-pretty">{plain}</div>
+      <div id={NOTICE_TEXT_ID} className="px-5 text-center text-xl font-bold leading-relaxed text-pretty">
+        {plain}
+      </div>
       {children && <div className="flex flex-col gap-3 px-5 pb-5">{children}</div>}
       {!children && <div className="pb-2" />}
     </div>

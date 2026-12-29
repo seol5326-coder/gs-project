@@ -114,6 +114,84 @@ export async function viewAs(page: Page, who: '시니어' | '가족') {
   await expect(page.getByText('지금 김순자 님 대신 예매하고 있어요')).toBeHidden()
 }
 
+/** 화면 밖으로 잘린 글자와 버튼, 20px보다 작은 글자를 찾는다. 그림과 검토용 목록은 뺀다. */
+export async function expectReadable(page: Page) {
+  const problems = await page.evaluate(() => {
+    const found: string[] = []
+    const outside = (r: DOMRect) => r.width > 1 && (r.left < -1 || r.right > innerWidth + 1)
+    const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+    while (texts.nextNode()) {
+      const node = texts.currentNode
+      const parent = node.parentElement
+      const text = node.textContent?.trim()
+      if (!text || !parent?.checkVisibility() || parent.closest('script, style, pre, .sr-only, next-route-announcer')) continue
+      const range = document.createRange()
+      range.selectNodeContents(node)
+      if ([...range.getClientRects()].some(outside)) found.push(`잘린 글자: ${text}`)
+      if (parseFloat(getComputedStyle(parent).fontSize) < 20) found.push(`작은 글자: ${text}`)
+    }
+    for (const el of document.querySelectorAll('button, input')) {
+      if (el.checkVisibility() && outside(el.getBoundingClientRect())) found.push(`잘린 버튼: ${el.textContent}`)
+    }
+    return found
+  })
+  expect(problems).toEqual([])
+}
+
+/** 예매와 표 화면을 차례로 지나며 화면마다 check를 부른다. */
+export async function walkThrough(page: Page, check: (page: Page) => Promise<void>) {
+  await page.goto('/')
+  await check(page)
+  await openHome(page, null)
+  await check(page)
+  await button(page, '매표소 안내').click()
+  await check(page)
+  await button(page, '처음으로').click()
+  await button(page, '글자로 문의하기').click()
+  await check(page)
+  await button(page, '처음으로').click()
+  await button(page, '전화 도움').click()
+  await check(page)
+  await button(page, '처음으로').click()
+  await button(page, '표 예매하기').click()
+  await check(page)
+  await button(page, '가족이 대신 신청하기').click()
+  await check(page)
+  await button(page, '내 휴대폰으로 본인인증').click()
+  await check(page)
+  await button(page, '부모님이 동의한 장면').click()
+  await check(page)
+  await button(page, '경기 고르러 가기').click()
+  await check(page)
+  await button(page, '이 경기 고르기').click()
+  await check(page)
+  await button(page, /두 명/).click()
+  await check(page)
+  await button(page, /나구역/).click()
+  await check(page)
+  await seat(page, '1열 1번').click()
+  await seat(page, '1열 5번').click()
+  await check(page)
+  await button(page, '이 자리로 할게요').click()
+  await check(page)
+  await page.getByRole('radio', { name: '김지은' }).check()
+  await pay(page)
+  await check(page)
+  await button(page, '예매 취소').click()
+  await check(page)
+  await button(page, '그대로 두기').click()
+  await button(page, '내 표 보기').click()
+  await check(page)
+  await ticketRow(page).click()
+  await check(page)
+  await button(page, '24시간 전으로 가기').click()
+  await button(page, '표 받기', true).click()
+  await check(page)
+  await button(page, '처음으로').click()
+  await button(page, '가족 등록').click()
+  await check(page)
+}
+
 /** 예시 데이터에 없는 상태를 보려고, 내려받는 코드 속 예시 값을 바꾼다. */
 export async function patchExampleData(page: Page, from: RegExp, to: string) {
   let patched = false

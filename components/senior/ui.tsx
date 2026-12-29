@@ -87,7 +87,7 @@ export function Maegi({
   return (
     <div className={cn('flex items-center gap-3 text-left', className)}>
       <Ascii art={maegiArt(mood)} className="shrink-0 text-base" />
-      <p className="relative flex-1 rounded-2xl bg-background px-4 py-3 text-xl font-bold leading-snug text-primary before:absolute before:top-1/2 before:-left-2 before:size-4 before:-translate-y-1/2 before:rotate-45 before:bg-background">
+      <p className="relative min-w-0 flex-1 rounded-2xl bg-background px-4 py-3 text-xl font-bold leading-snug text-primary before:absolute before:top-1/2 before:-left-2 before:size-4 before:-translate-y-1/2 before:rotate-45 before:bg-background">
         <span className="sr-only">매기가 말해요: </span>
         <span className="relative">{say}</span>
       </p>
@@ -99,7 +99,7 @@ export function ExampleTag({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center rounded-md border-2 border-primary px-2 py-0.5 text-base font-bold text-primary',
+        'inline-flex shrink-0 items-center rounded-md border-2 border-primary px-2 py-0.5 text-xl font-bold text-primary',
         className,
       )}
     >
