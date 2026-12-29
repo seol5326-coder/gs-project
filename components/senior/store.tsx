@@ -6,6 +6,7 @@ import {
   MAX_FAMILY,
   OPEN_GAME_ID,
   availableSeats,
+  getGame,
   getZone,
   totalFor,
   type FamilyMember,
@@ -92,11 +93,24 @@ const AUTO_NOTICE_MS = 1100
 const STORAGE_KEY = 'senior-booking-v1'
 const EMPTY_BOOKING = { gameId: null, count: null, zone: null, seats: [], recipientId: 'self' }
 
+/** 저장 형식이 바뀌었거나 망가진 표는 화면을 멈추게 하므로 버린다. */
+function isReadableTicket(t: Ticket | null) {
+  return (
+    !!t &&
+    !!getGame(t.gameId) &&
+    !!getZone(t.zone) &&
+    Array.isArray(t.seats) &&
+    t.seats.length > 0 &&
+    t.seats.every((seat) => typeof seat === 'string') &&
+    typeof t.total === 'number'
+  )
+}
+
 function readSaved(): Partial<SavedState> {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as SavedState | null
     if (!saved || !Array.isArray(saved.family) || !Array.isArray(saved.tickets)) return {}
-    return saved
+    return { ...saved, tickets: saved.tickets.filter(isReadableTicket) }
   } catch {
     return {}
   }
@@ -113,6 +127,11 @@ function writeSaved(saved: SavedState) {
 function goTo(s: AppState, to: ScreenId): AppState {
   if (s.screen === to) return s
   return { ...s, screen: to, history: [...s.history, s.screen] }
+}
+
+/** 가족으로 보고 있지만 등록된 가족이 없는 상태. 본인이나 등록된 가족만 결제하므로 예매로 보내지 않는다. */
+function isUnregisteredFamily(s: AppState) {
+  return s.viewMode === 'family' && s.family.length === 0
 }
 
 function pickSeats(s: AppState, zoneId: ZoneId, count: number) {
@@ -217,6 +236,7 @@ function useSeniorState() {
 
       startBooking: () =>
         setState((s) => {
+          if (isUnregisteredFamily(s)) return goTo(s, '2')
           if (s.registration === 'done') return goTo(s, '5')
           return goTo({ ...s, afterFamily: '5' }, s.registration === 'waiting' ? '3-1' : '3')
         }),
@@ -274,7 +294,10 @@ function useSeniorState() {
           tickets: s.tickets.map((t) => (t.recipientId === id ? { ...t, recipientId: 'self' } : t)),
           viewMode: s.family.length <= 1 ? 'senior' : s.viewMode,
         })),
-      finishFamily: () => setState((s) => goTo({ ...s, overlay: null }, s.afterFamily)),
+      finishFamily: () =>
+        setState((s) =>
+          goTo({ ...s, overlay: null }, isUnregisteredFamily(s) ? '2' : s.afterFamily),
+        ),
 
       setViewMode: (viewMode: 'senior' | 'family') => {
         setState((s) => ({

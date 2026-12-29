@@ -24,7 +24,17 @@ export function HomeScreen() {
         {familyMode ? '가족 대신 예매' : '시니어 예매'}
       </ScreenTitle>
 
-      {familyMode && !hasFamily && (
+      {familyMode && !hasFamily && state.registration === 'waiting' && (
+        <div className="flex flex-col gap-3 rounded-2xl border-2 border-primary bg-card p-4">
+          <p className="text-2xl font-black">동의를 기다리고 있어요</p>
+          <p className="text-xl leading-relaxed">
+            {SENIOR.name} 님이 전화로 동의하면 등록이 끝나요. 그 전에는 예매할 수 없어요
+          </p>
+          <BigButton onClick={() => actions.go('3-1')}>신청한 내용 보기</BigButton>
+        </div>
+      )}
+
+      {familyMode && !hasFamily && state.registration !== 'waiting' && (
         <div className="flex flex-col gap-3 rounded-2xl border-2 border-primary bg-card p-4">
           <p className="text-xl font-bold leading-relaxed">
             등록한 가족이 없어요. 대신 예매하려면 먼저 가족을 등록해 주세요
