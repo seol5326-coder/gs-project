@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import { takeTurn } from '../app/api/ask/limit'
 import { FAQS } from '../lib/senior-data'
 import { button, expect, expectText, goToZones, heading, openHome, seat, test } from './helpers'
 
@@ -73,4 +74,15 @@ test('기다리는 동안 답을 쓰고 있다고 보여준다 (A-5, A-9)', asyn
   await expectText(page, '정확히 알기 어려워요. 전화 도움으로 물어보세요.')
   await page.locator('main').getByRole('button', { name: '전화 도움' }).click()
   await expect(heading(page, '상담원과 바로 연결')).toBeVisible()
+})
+
+test('한 사람은 1분에 5번, 하루 50번까지만 AI에게 묻는다', () => {
+  const minute = 60_000
+  const start = Date.now()
+  for (let i = 0; i < 5; i++) expect(takeTurn('가', start)).toBe(true)
+  expect(takeTurn('가', start)).toBe(false)
+  expect(takeTurn('나', start)).toBe(true)
+  for (let i = 1; i <= 45; i++) expect(takeTurn('가', start + i * minute)).toBe(true)
+  expect(takeTurn('가', start + 60 * minute)).toBe(false)
+  expect(takeTurn('가', start + 25 * 60 * minute)).toBe(true)
 })
