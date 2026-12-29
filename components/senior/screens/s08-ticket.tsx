@@ -45,7 +45,7 @@ export function TicketScreen() {
     const [first, ...rest] = ticket.seats
     return (
       <ScreenBody>
-        <p className="rounded-2xl bg-meme px-4 py-3 text-center text-2xl font-black text-meme-foreground">
+        <p data-meme className="rounded-2xl bg-meme px-4 py-3 text-center text-2xl font-black text-meme-foreground">
           표 받았다! 사직에서 보입시더!
         </p>
         <ScreenTitle>입장권</ScreenTitle>
@@ -64,8 +64,8 @@ export function TicketScreen() {
               aria-hidden="true"
               className="absolute top-3 right-4 flex rotate-[-6deg] flex-col items-center text-xl font-black text-primary"
             >
-              <span className="rounded-lg bg-accent px-2 text-accent-foreground">이 부분 진짜 감동</span>
-              <ArrowDown className="size-8" />
+              <span data-meme className="rounded-lg bg-accent px-2 text-accent-foreground">이 부분 진짜 감동</span>
+              <ArrowDown data-meme className="size-8" />
             </p>
             <p className="text-2xl font-bold">{ticket.zone}구역</p>
             <p className="text-6xl font-black leading-tight text-primary">{seatLabel(first)}</p>
@@ -96,7 +96,7 @@ export function TicketScreen() {
 
   return (
     <ScreenBody>
-      <div className="rounded-2xl bg-meme p-4">
+      <div data-meme className="rounded-2xl bg-meme p-4">
         <Maegi mood="serious" say={ready ? '인자 받으이소!' : '쪼매만 기다리이소.'} />
       </div>
 

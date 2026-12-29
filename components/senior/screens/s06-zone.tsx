@@ -13,7 +13,7 @@ export function ZoneScreen() {
   return (
     <ScreenBody>
       <figure className="flex flex-col gap-3 rounded-2xl bg-meme p-4 text-meme-foreground">
-        <figcaption className="text-center text-2xl font-black">오늘은 어느 자리가 명당일까요?</figcaption>
+        <figcaption data-meme className="text-center text-2xl font-black">오늘은 어느 자리가 명당일까요?</figcaption>
         <div className="flex items-center justify-center gap-4" aria-hidden="true">
           <div className="grid grid-cols-1 gap-1.5">
             {ZONES.map((z) => (

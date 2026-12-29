@@ -116,7 +116,7 @@ export function SeatsScreen() {
 
   return (
     <ScreenBody className="pb-0">
-      <p className="rounded-2xl bg-meme px-4 py-3 text-center text-2xl font-black text-meme-foreground">
+      <p data-meme className="rounded-2xl bg-meme px-4 py-3 text-center text-2xl font-black text-meme-foreground">
         이 포도, 따 가이소
       </p>
 
@@ -173,6 +173,7 @@ export function SeatsScreen() {
         {done && (
           <p
             key={picked.join('|')}
+            data-meme
             aria-hidden="true"
             className="stamp-slam rounded-xl border-4 border-double border-primary bg-accent px-2 py-1 text-center text-xl font-black text-accent-foreground"
           >
@@ -182,7 +183,7 @@ export function SeatsScreen() {
         <div aria-live="polite" className="flex flex-col gap-1">
           {done ? (
             <>
-              <p className="sr-only">이.선.좌, 이제 선생님 좌석</p>
+              <p data-meme className="sr-only">이.선.좌, 이제 선생님 좌석</p>
               <p className="text-xl font-bold">고른 자리: {seatsLabel(zone.id, picked)}</p>
             </>
           ) : (

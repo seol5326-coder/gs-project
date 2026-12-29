@@ -169,3 +169,19 @@
     animation: none;
   }
 }
+
+/* 시니어 확인용(?meme=off): 짤이 있던 자리는 그대로 두고 내용만 가린다. 버튼으로 보이지 않게 회색으로 덮는다. */
+@layer base {
+  [data-meme-hidden] [data-meme] {
+    position: relative;
+    visibility: hidden;
+  }
+  [data-meme-hidden] [data-meme]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    visibility: visible;
+    border-radius: inherit;
+    background: #c4c4c4;
+  }
+}

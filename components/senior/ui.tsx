@@ -58,6 +58,7 @@ export function MemeCard({
 }) {
   return (
     <figure
+      data-meme
       className={cn(
         'relative flex flex-col items-center gap-3 overflow-hidden rounded-2xl border-4 border-double border-meme-foreground/40 bg-meme px-4 py-5 text-center text-meme-foreground',
         className,

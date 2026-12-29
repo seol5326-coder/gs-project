@@ -11,7 +11,7 @@ export function GamesScreen() {
   const { state, actions } = useSenior()
   return (
     <ScreenBody>
-      <figure className="flex flex-col gap-3 rounded-2xl bg-meme p-3 text-center text-meme-foreground">
+      <figure data-meme className="flex flex-col gap-3 rounded-2xl bg-meme p-3 text-center text-meme-foreground">
         <ul className="grid grid-cols-2 gap-2">
           {SEASONS.map((s) => (
             <li

@@ -11,7 +11,7 @@ export function PhoneScreen() {
 
   return (
     <ScreenBody>
-      <figure className="flex flex-col gap-3 rounded-2xl bg-meme p-4 text-meme-foreground">
+      <figure data-meme className="flex flex-col gap-3 rounded-2xl bg-meme p-4 text-meme-foreground">
         <ul aria-label="지워진 자동 안내" className="flex flex-col gap-1">
           {IVR_LINES.map((line, i) => (
             <li key={line} className="text-xl font-bold line-through decoration-accent decoration-4"
