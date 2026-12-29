@@ -25,6 +25,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  // 자판이 올라오면 화면 높이를 줄여, 본문을 끝까지 넘겨볼 수 있게 한다.
+  interactiveWidget: 'resizes-content',
   colorScheme: 'light',
   themeColor: '#0B2147',
 }

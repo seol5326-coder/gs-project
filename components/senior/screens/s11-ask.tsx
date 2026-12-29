@@ -40,11 +40,24 @@ export function AskScreen() {
   const [waiting, setWaiting] = useState(false)
   const request = useRef<AbortController | null>(null)
   const answerRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => () => request.current?.abort(), [])
   useEffect(() => {
     if (answer || waiting) answerRef.current?.scrollIntoView({ block: 'nearest' })
   }, [answer, waiting])
+
+  // 휴대폰 자판이 올라와 화면이 줄어들면 입력칸이 가려지지 않게 옮긴다.
+  useEffect(() => {
+    const viewport = window.visualViewport
+    const keepVisible = () => {
+      if (document.activeElement === inputRef.current) {
+        inputRef.current?.scrollIntoView({ block: 'center' })
+      }
+    }
+    viewport?.addEventListener('resize', keepVisible)
+    return () => viewport?.removeEventListener('resize', keepVisible)
+  }, [])
 
   const showFixed = (faq: Answer) => {
     request.current?.abort()
@@ -125,6 +138,7 @@ export function AskScreen() {
           AI가 답해요. 틀릴 수 있어요. 이름이나 전화번호는 쓰지 마세요
         </p>
         <input
+          ref={inputRef}
           id="ask-input"
           value={draft}
           maxLength={ASK_MAX_LENGTH}

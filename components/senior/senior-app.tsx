@@ -60,6 +60,14 @@ function Phone() {
   const { state } = useSenior()
   const scrollRef = useRef<HTMLDivElement>(null)
   const first = useRef(true)
+  const lastPressed = useRef<HTMLElement | null>(null)
+  const blocked = state.overlay !== null
+
+  // 알림창이 닫히면 누르던 버튼으로 돌아간다. 화면이 바뀌었으면 아래에서 새 화면의 제목으로 간다.
+  useEffect(() => {
+    if (blocked) return
+    if (lastPressed.current?.isConnected) lastPressed.current.focus({ preventScroll: true })
+  }, [blocked])
 
   useEffect(() => {
     const el = scrollRef.current
@@ -72,19 +80,31 @@ function Phone() {
     el.querySelector<HTMLElement>('[data-screen-title]')?.focus({ preventScroll: true })
   }, [state.screen])
 
+  const rememberPressed = (e: React.SyntheticEvent) => {
+    lastPressed.current = (e.target as HTMLElement).closest<HTMLElement>('button, input')
+  }
+
   const Screen = SCREEN_COMPONENTS[state.screen]
   const showNav = state.screen !== '1'
   const showHelp = HELP_SCREENS.includes(state.screen)
 
   return (
     <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-background lg:h-[860px] lg:max-h-[calc(100dvh-3rem)] lg:max-w-[430px] lg:rounded-[40px] lg:border-8 lg:border-foreground">
-      {showNav && <TopNav />}
-      <main ref={scrollRef} className="flex-1 overflow-x-hidden overflow-y-auto">
-        <Progress screen={state.screen} />
-        <Screen key={state.screen} />
-      </main>
-      {showHelp && <HelpBar />}
-      <OverlayLayer />
+      {/* 알림창이 떠 있는 동안 키보드와 화면 낭독기가 뒤쪽 버튼으로 가지 못하게 한다. */}
+      <div
+        inert={blocked}
+        onClickCapture={rememberPressed}
+        onFocusCapture={rememberPressed}
+        className="flex min-h-0 flex-1 flex-col"
+      >
+        {showNav && <TopNav />}
+        <main ref={scrollRef} className="flex-1 overflow-x-hidden overflow-y-auto">
+          <Progress screen={state.screen} />
+          <Screen key={state.screen} />
+        </main>
+        {showHelp && <HelpBar />}
+      </div>
+      <OverlayLayer key={state.overlay?.kind} />
     </div>
   )
 }
