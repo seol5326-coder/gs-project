@@ -4,7 +4,6 @@
 
 @theme inline {
   --font-sans: var(--font-noto-kr), 'Noto Sans KR', sans-serif;
-  --font-mono: var(--font-ascii), 'VT323', ui-monospace, monospace;
 
   /* 본문 22px, 강조 26px. 휴대폰에서 직접 보고 기본값(20px, 24px)보다 키웠다. */
   --text-xl: 1.375rem;
@@ -30,6 +29,19 @@
   --color-ring: var(--ring);
   --color-meme: var(--meme);
   --color-meme-foreground: var(--meme-foreground);
+  --color-cta: var(--cta);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-help: var(--help);
+  --color-help-foreground: var(--help-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-notice: var(--notice);
+  --color-notice-foreground: var(--notice-foreground);
+  --color-error: var(--error);
+  --color-error-foreground: var(--error-foreground);
+  --color-edge: var(--edge);
+  --color-line: var(--line);
+  --color-art-grass: var(--art-grass);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -39,29 +51,46 @@
 
 :root {
   color-scheme: light;
-  --radius: 0.875rem;
+  --radius: 0.75rem;
 
-  /* 남색 #0B2147 · 주황 #FF7A1A · 크림 #FFF8EC · 글자 #1A1A1A · 흰색 · 취소 빨강 #B3261E */
-  --background: #fff8ec;
-  --foreground: #1a1a1a;
+  /* 색의 뜻과 쓰는 곳은 docs/senior-booking-design.md 2장에 있다. */
+  --background: #faf9fc;
+  --foreground: #1b1b1e;
   --card: #ffffff;
-  --card-foreground: #1a1a1a;
+  --card-foreground: #1b1b1e;
   --popover: #ffffff;
-  --popover-foreground: #1a1a1a;
-  --primary: #0b2147;
+  --popover-foreground: #1b1b1e;
+  --primary: #041e42;
   --primary-foreground: #ffffff;
-  --secondary: #fff8ec;
-  --secondary-foreground: #0b2147;
-  --muted: #fff8ec;
-  --muted-foreground: #1a1a1a;
-  --accent: #ff7a1a;
-  --accent-foreground: #0b2147;
-  --destructive: #b3261e;
-  --border: #0b2147;
-  --input: #0b2147;
-  --ring: #ff7a1a;
-  --meme: #0b2147;
-  --meme-foreground: #fff8ec;
+  --secondary: #f3f2f6;
+  --secondary-foreground: #041e42;
+  --muted: #f3f2f6;
+  --muted-foreground: #44474e;
+  --accent: #d7e2ff;
+  --accent-foreground: #041e42;
+  --destructive: #ba1a1a;
+  --border: #041e42;
+  --input: #041e42;
+  --ring: #1f6feb;
+  --meme: #d7e2ff;
+  --meme-foreground: #041e42;
+  /* 예매를 앞으로 보내는 버튼 */
+  --cta: #d00f31;
+  --cta-foreground: #ffffff;
+  /* 전화 도움에만 쓴다 */
+  --help: #ff9a3d;
+  --help-foreground: #041e42;
+  --success: #d3f3d9;
+  --success-foreground: #0b461c;
+  --notice: #ffe8c7;
+  --notice-foreground: #4a2700;
+  --error: #ffdad6;
+  --error-foreground: #93000a;
+  --edge: #6b6e76;
+  --line: #c4c6cf;
+  /* 그림에만 쓴다 */
+  --art-grass: #146c2e;
+  --art-stand: #0d2f62;
 }
 
 @layer base {
@@ -79,7 +108,7 @@
   }
 }
 
-/* 움직임은 세 곳에만: 58,291명 지우기, 도장 찍기, 봉다리 부풀기 */
+/* 짤의 움직임은 세 곳에만: 58,291명 지우기, 도장 찍기, 봉다리 부풀기 */
 @keyframes strike-through {
   from {
     transform: scaleX(0);

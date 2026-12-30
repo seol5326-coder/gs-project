@@ -28,3 +28,5 @@ next-env.d.ts
 # playwright
 /test-results/
 /playwright-report/
+# 발표 예비 영상
+/demo-video/

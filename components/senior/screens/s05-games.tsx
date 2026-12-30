@@ -1,11 +1,18 @@
 'use client'
 
-import { Clock, X } from 'lucide-react'
+import { CircleCheck, Clock, X } from 'lucide-react'
 import { GAMES, remainingSeats } from '@/lib/senior-data'
-import { SEASONS } from '../ascii'
+import { SeasonArt } from '../art'
 import { useSenior } from '../store'
-import { Ascii, BigButton, ExampleTag, ScreenBody, ScreenTitle } from '../ui'
+import { Badge, BigButton, ExampleTag, MemeRule, ScreenBody, ScreenTitle } from '../ui'
 import { cn } from '@/lib/utils'
+
+const SEASONS = [
+  { id: 'spring', name: '봄', line: '봄데' },
+  { id: 'summer', name: '여름', line: '음..' },
+  { id: 'autumn', name: '가을', line: '내년에' },
+  { id: 'winter', name: '겨울', line: '표는?' },
+] as const
 
 export function GamesScreen() {
   const { state, actions } = useSenior()
@@ -15,17 +22,18 @@ export function GamesScreen() {
         <ul className="grid grid-cols-2 gap-2">
           {SEASONS.map((s) => (
             <li
-              key={s.season}
-              className="flex flex-col items-center gap-1 rounded-xl border-2 border-meme-foreground/60 px-2 py-3"
+              key={s.id}
+              className="flex flex-col items-center gap-1 rounded-xl bg-card px-2 py-3"
             >
-              <span className="text-xl font-bold">{s.season}</span>
-              <Ascii art={s.face} className="text-3xl" />
+              <span className="text-xl font-bold">{s.name}</span>
+              <SeasonArt season={s.id} className="max-h-[84px] w-full" />
               <span className="text-xl font-black">{s.line}</span>
             </li>
           ))}
         </ul>
         <figcaption className="text-pretty text-xl font-black leading-snug">
           성적은 몰라도 직관은 사계절 제철
+          <MemeRule />
         </figcaption>
       </figure>
 
@@ -43,7 +51,7 @@ export function GamesScreen() {
             key={g.id}
             className={cn(
               'flex flex-col gap-3 rounded-2xl border-2 bg-card p-4',
-              g.status === 'open' ? 'border-primary' : 'border-dashed border-foreground',
+              g.status === 'open' ? 'border-primary' : 'border-line',
             )}
           >
             <div className="flex flex-col gap-1">
@@ -52,11 +60,14 @@ export function GamesScreen() {
                 {g.timeLabel} · 롯데 대 {g.opponent}
               </p>
               {g.status === 'open' && (
-                <p className="text-xl">남은 자리 {remainingSeats(state.tickets)}석</p>
+                <Badge tone="success" className="mt-1">
+                  <CircleCheck aria-hidden="true" />
+                  남은 자리 {remainingSeats(state.tickets)}석
+                </Badge>
               )}
             </div>
             {g.status === 'open' && !ticket && (
-              <BigButton onClick={() => actions.chooseGame(g.id)}>이 경기 고르기</BigButton>
+              <BigButton tone="cta" onClick={() => actions.chooseGame(g.id)}>이 경기 고르기</BigButton>
             )}
             {ticket && (
               <>
@@ -67,18 +78,18 @@ export function GamesScreen() {
               </>
             )}
             {g.status === 'closed' && !ticket && (
-              <BigButton tone="outline" onClick={() => actions.go('10')} className="border-dashed border-foreground text-foreground">
+              <BigButton tone="outline" onClick={() => actions.go('10')} className="border-dashed border-edge text-foreground">
                 앱 판매가 끝났어요. 매표소에서 확인해 주세요
               </BigButton>
             )}
             {g.status === 'soldout' && (
-              <BigButton tone="outline" onClick={() => actions.show('soldOut')} className="border-dashed border-foreground text-foreground">
+              <BigButton tone="outline" onClick={() => actions.show('soldOut')} className="border-dashed border-edge text-foreground">
                 <X aria-hidden="true" />
                 모두 팔렸어요
               </BigButton>
             )}
             {g.status === 'upcoming' && (
-              <p className="flex min-h-14 items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-foreground bg-background px-4 text-center text-xl font-bold">
+              <p className="flex min-h-14 items-center justify-center gap-2 rounded-lg bg-notice px-4 py-3 text-center text-notice-foreground text-xl font-bold">
                 <Clock aria-hidden="true" className="size-6 shrink-0" />
                 아직 안 열렸어요. {g.opensLabel}에 열려요
               </p>

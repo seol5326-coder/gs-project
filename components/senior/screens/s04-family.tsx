@@ -2,14 +2,14 @@
 
 import { UserPlus } from 'lucide-react'
 import { FAMILY_CANDIDATES, MAX_FAMILY } from '@/lib/senior-data'
-import { HAND_BALL, HAND_TICKET } from '../ascii'
+import { GiveArt } from '../art'
 import { useSenior } from '../store'
-import { Ascii, BigButton, ExampleTag, ScreenBody, ScreenTitle } from '../ui'
+import { BigButton, ExampleTag, ScreenBody, ScreenTitle } from '../ui'
 
-function Panel({ art, line, desc }: { art: string; line: string; desc: string }) {
+function Panel({ item, line, desc }: { item: 'ball' | 'ticket'; line: string; desc: string }) {
   return (
-    <div className="flex flex-1 flex-col items-center gap-2 rounded-xl border-2 border-meme-foreground/60 px-2 py-3">
-      <Ascii art={art} className="text-base" />
+    <div className="flex flex-1 flex-col items-center gap-2 rounded-xl bg-card px-2 py-3">
+      <GiveArt item={item} className="w-full max-w-40" />
       <p className="text-xl font-black">{line}</p>
       <p className="sr-only">{desc}</p>
     </div>
@@ -25,8 +25,8 @@ export function FamilyScreen() {
     <ScreenBody>
       <figure data-meme className="flex flex-col gap-2 rounded-2xl bg-meme p-3 text-center text-meme-foreground">
         <div className="flex gap-2">
-          <Panel art={HAND_BALL} line="아 주라!" desc="첫째 칸: 사람이 공을 건네요" />
-          <Panel art={HAND_TICKET} line="어무이 주라!" desc="둘째 칸: 사람이 표를 건네요" />
+          <Panel item="ball" line="아 주라!" desc="첫째 칸: 사람이 공을 건네요" />
+          <Panel item="ticket" line="어무이 주라!" desc="둘째 칸: 사람이 표를 건네요" />
         </div>
       </figure>
 
@@ -52,7 +52,7 @@ export function FamilyScreen() {
                 <button
                   type="button"
                   onClick={() => actions.removeFamily(f.id)}
-                  className="min-h-14 shrink-0 rounded-xl border-2 border-destructive px-4 text-xl font-bold text-destructive"
+                  className="min-h-14 shrink-0 rounded-lg border-2 border-destructive px-4 text-xl font-bold text-destructive"
                 >
                   지우기
                   <span className="sr-only">

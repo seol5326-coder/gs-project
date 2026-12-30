@@ -8,8 +8,8 @@ import { BigButton, ScreenBody, ScreenTitle } from '../ui'
 type SeatState = 'open' | 'sold' | 'mine' | 'family'
 
 const SEAT_STYLE: Record<SeatState, string> = {
-  open: 'border-primary bg-card text-primary hover:bg-background',
-  sold: 'border-dashed border-foreground bg-background text-foreground',
+  open: 'border-primary bg-card text-primary hover:bg-accent',
+  sold: 'border-dashed border-edge bg-muted text-muted-foreground',
   mine: 'border-primary bg-primary text-primary-foreground',
   family: 'border-primary bg-accent text-accent-foreground',
 }
@@ -129,12 +129,12 @@ export function SeatsScreen() {
       <Legend />
 
       {/* 좌석표는 그림이라 px로 그리고, 화면이 좁으면 자리와 엇갈림 폭을 줄여 잘리지 않게 한다. */}
-      <section aria-label={`${zone.id}구역 좌석표`} className="-mx-2 flex flex-col items-center">
+      <section aria-label={`${zone.id}구역 좌석표`} className="-mx-3 flex flex-col items-center max-[22rem]:-mx-2">
         <div aria-hidden="true" className="relative flex h-14 w-full items-end justify-center">
           <span className="h-12 w-3 -rotate-12 rounded-full bg-primary" />
-          <span className="absolute bottom-6 left-1/2 ml-2 h-9 w-16 rotate-[-18deg] rounded-[0_100%_0_100%] border-[3px] border-primary bg-accent" />
+          <span className="absolute bottom-6 left-1/2 ml-2 h-9 w-16 rotate-[-18deg] rounded-[0_100%_0_100%] border-[3px] border-primary bg-success" />
         </div>
-        <div className="w-full max-w-[372px] rounded-t-[48px] rounded-b-[96px] border-4 border-primary bg-background px-2 pt-4 pb-12">
+        <div className="w-full max-w-[372px] rounded-t-[48px] rounded-b-[96px] border-4 border-primary bg-card px-2 pt-4 pb-12">
           <div className="@container flex flex-col gap-1.5">
           {Array.from({ length: ROWS }, (_, r) => {
             const row = r + 1
@@ -169,7 +169,7 @@ export function SeatsScreen() {
       </section>
 
       {/* 화면이 낮거나 글자가 크면 좌석표를 덮지 않도록 고정하지 않는다. */}
-      <div className="bottom-0 [@media(min-height:40rem)]:sticky -mx-4 mt-2 flex flex-col gap-3 border-t-2 border-primary bg-card px-4 pt-3 pb-4">
+      <div className="bottom-0 [@media(min-height:40rem)]:sticky -mx-5 mt-2 flex flex-col gap-3 border-t-2 border-line bg-card px-5 pt-3 pb-4 max-[22rem]:-mx-4 max-[22rem]:px-4">
         {done && (
           <p
             key={picked.join('|')}
@@ -190,7 +190,7 @@ export function SeatsScreen() {
             <p className="text-xl font-bold">자리를 {remaining}개 더 골라 주세요</p>
           )}
         </div>
-        <BigButton disabled={!done} onClick={() => actions.go('7')}>
+        <BigButton tone="cta" className="min-h-14" disabled={!done} onClick={() => actions.go('7')}>
           이 자리로 할게요
         </BigButton>
       </div>

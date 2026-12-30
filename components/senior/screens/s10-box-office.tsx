@@ -1,6 +1,6 @@
 'use client'
 
-import { ID_CARD } from '../ascii'
+import { IdCardArt } from '../art'
 import { useSenior } from '../store'
 import { BigButton, DemoBox, MemeCard, ScreenBody, ScreenTitle } from '../ui'
 
@@ -8,9 +8,10 @@ export function BoxOfficeScreen() {
   const { state, actions } = useSenior()
   return (
     <ScreenBody>
-      <MemeCard art={ID_CARD} line="신분증만 챙기면 준비 끝!">
-        <span className="sr-only">커다란 신분증 그림</span>
-      </MemeCard>
+      <MemeCard
+        art={<IdCardArt label="시니어의 얼굴이 있는 커다란 신분증 그림" />}
+        line="신분증만 챙기면 준비 끝!"
+      />
 
       <ScreenTitle sub="사직야구장 매표소">매표소 안내</ScreenTitle>
 
@@ -31,7 +32,7 @@ export function BoxOfficeScreen() {
         <p className="text-xl leading-relaxed">
           앱에서 남은 자리와 당일에 취소된 자리를 65세 이상 시니어에게 팔아요
         </p>
-        <p className="rounded-xl bg-accent px-3 py-2 text-xl font-bold text-accent-foreground">
+        <p className="rounded-lg bg-notice px-3 py-2 text-xl font-bold text-notice-foreground">
           남은 자리가 없을 수도 있어요
         </p>
       </section>

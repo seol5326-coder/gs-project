@@ -2,9 +2,9 @@
 
 import { SENIOR, getGame, seatsLabel, totalFor, won } from '@/lib/senior-data'
 import { cn } from '@/lib/utils'
-import { HAPPY_FACE } from '../ascii'
+import { PraiseArt } from '../art'
 import { ticketsLabel, useSenior } from '../store'
-import { BigButton, InfoList, MemeCard, ScreenBody, ScreenTitle } from '../ui'
+import { BigButton, GameLine, InfoList, MemeCard, ScreenBody, ScreenTitle } from '../ui'
 
 export function ConfirmScreen() {
   const { state, actions } = useSenior()
@@ -20,18 +20,19 @@ export function ConfirmScreen() {
 
   return (
     <ScreenBody>
-      <MemeCard art={HAPPY_FACE} line="참 잘 고르셨습니더!">
-        <span className="sr-only">흐뭇하게 웃는 얼굴 그림</span>
-      </MemeCard>
+      <MemeCard
+        art={<PraiseArt label="매기가 칭찬 도장 옆에서 웃는 그림" />}
+        line="참 잘 고르셨습니더!"
+      />
 
       <ScreenTitle>맞는지 확인해 주세요</ScreenTitle>
 
       <InfoList
         rows={[
-          { label: '경기', value: game ? `${game.dateLabel} ${game.timeLabel} 롯데 대 ${game.opponent}` : '' },
+          { label: '경기', value: game && <GameLine game={game} /> },
           { label: '자리', value: seatsLabel(zone, state.seats) },
           { label: '표', value: ticketsLabel(count) },
-          { label: '낼 돈', value: <span className="text-2xl font-black">{won(total)} (예시)</span> },
+          { label: '낼 돈', value: <span className="text-[1.875rem] font-black text-cta">{won(total)} (예시)</span> },
         ]}
       />
 
@@ -43,8 +44,8 @@ export function ConfirmScreen() {
             <label
               key={r.id}
               className={cn(
-                'flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 border-primary px-4 text-xl font-bold',
-                active ? 'bg-primary text-primary-foreground' : 'bg-card text-primary',
+                'flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border-2 px-4 py-2 text-xl font-bold text-primary',
+                active ? 'border-primary bg-accent' : 'border-edge bg-card',
               )}
             >
               <input
@@ -53,7 +54,7 @@ export function ConfirmScreen() {
                 value={r.id}
                 checked={active}
                 onChange={() => actions.setRecipient(r.id)}
-                className="size-6 accent-accent"
+                className="size-7 shrink-0 accent-primary"
               />
               {r.label}
             </label>
@@ -65,7 +66,7 @@ export function ConfirmScreen() {
       </fieldset>
 
       <div className="flex flex-col gap-2">
-        <BigButton onClick={actions.pay} className="min-h-16 text-2xl">
+        <BigButton tone="cta" onClick={actions.pay}>
           {won(total)} 결제하기
         </BigButton>
         <p className="text-center text-xl">시제품이라 돈이 나가지 않아요</p>

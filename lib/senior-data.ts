@@ -196,7 +196,8 @@ export function seatLabel(seat: string) {
 }
 
 export function seatsLabel(zone: ZoneId, seats: string[]) {
-  return `${zone}구역 ${seats.map(seatLabel).join(', ')}`
+  // '1열'과 '5번'이 다른 줄로 갈라지지 않게 붙임 빈칸을 쓴다.
+  return `${zone}구역 ${seats.map((seat) => seatLabel(seat).replace(' ', '\u00a0')).join(', ')}`
 }
 
 export function totalFor(count: 1 | 2) {

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시니어 예매 모드 그림 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#041E42;--red:#D00F31;--help:#FF9A3D;--sky:#D7E2FF;--bg:#FAF9FC;--ink:#1B1B1E;--soft:#F3F2F6;--mute:#44474E;--line:#C4C6CF;--edge:#6B6E76;--grass:#D3F3D9;--green:#146C2E;--sand:#FFE8C7;--sandink:#4A2700;--pink:#FFDAD6}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;color:var(--ink);background:#E9EBF1;word-break:keep-all;line-height:1.5}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:36px 24px 28px}
+.in{max-width:1208px;margin:auto}
+h1{font-size:34px;font-weight:900;color:var(--navy);line-height:1.25}
+.top p{font-size:18px;max-width:46em;margin-top:10px;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:var(--navy);padding:10px 24px}
+.bar .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:#fff;font-size:17px;font-weight:700}
+.seg{display:flex;border:2px solid #fff;border-radius:12px;overflow:hidden}
+.seg button{font:inherit;color:#fff;background:none;border:0;padding:9px 18px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--navy)}
+:focus-visible{outline:4px solid #1F6FEB;outline-offset:2px}
+main{padding:32px 24px 64px}
+h2{font-size:26px;font-weight:900;color:var(--navy);margin:44px 0 6px}
+h2:first-child{margin-top:0}
+.lead{font-size:17px;color:var(--mute);margin-bottom:18px;max-width:46em}
+.moods{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.mood{background:var(--sky);border-radius:16px;padding:16px 8px 12px;text-align:center;font-size:18px;font-weight:700;color:var(--navy)}
+.mood svg{height:150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,360px));gap:28px 24px;justify-content:center}
+.cell>b{display:block;font-size:18px;color:var(--navy);margin-bottom:8px}
+.cell>small{display:block;font-size:16px;color:var(--mute);margin-top:8px}
+.ph{background:var(--bg);border:6px solid var(--ink);border-radius:32px;overflow:hidden;height:600px;position:relative;display:flex;flex-direction:column;font-size:21px}
+.nav{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;font-weight:700;flex:none}
+.nav i{font-style:normal;display:flex;gap:8px;align-items:center}
+.nav i::before{content:'←';width:34px;height:34px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:20px}
+.nav em{font-style:normal;font-size:18px;border:1px solid #fff;border-radius:99px;padding:0 9px}
+.nav u{text-decoration:none;border:2px solid #fff;border-radius:12px;padding:8px 9px}
+.scr{flex:1;overflow:hidden;padding:18px 18px 0;display:flex;flex-direction:column;gap:18px}
+.help{flex:none;border-top:2px solid var(--line);background:#fff;padding:8px 12px}
+.help span{display:block;background:var(--help);color:var(--navy);border-radius:12px;text-align:center;font-weight:900;padding:11px}
+.card{background:var(--sky);color:var(--navy);border-radius:16px;padding:14px 14px 16px;text-align:center;font-weight:900;font-size:25px;line-height:1.35;flex:none}
+.card svg{display:block;width:100%;max-height:160px;margin:auto}
+.card .rule{display:block;width:44px;height:4px;border-radius:2px;background:var(--red);margin:8px auto 0}
+.say{display:flex;align-items:center;gap:12px;text-align:left;font-size:21px;line-height:1.4;font-weight:700}
+.say svg{width:104px;flex:none;margin:0}
+.say p{background:#fff;border-radius:16px;padding:12px 14px;position:relative;flex:1}
+.say p::before{content:'';position:absolute;left:-7px;top:50%;width:16px;height:16px;background:#fff;transform:translateY(-50%) rotate(45deg)}
+.t{font-size:28px;font-weight:900;color:var(--navy);line-height:1.3}
+.s{color:var(--ink);margin-top:-10px}
+.b{border-radius:12px;padding:13px;text-align:center;font-weight:700;border:2px solid var(--navy);color:var(--navy);background:#fff}
+.b.r{background:var(--red);border-color:var(--red);color:#fff;font-weight:900;font-size:24px}
+.b.n{background:var(--navy);color:#fff}
+.b.d{border-color:#BA1A1A;color:#BA1A1A}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pan{background:#fff;border-radius:12px;padding:8px 4px;font-size:20px}
+.pan svg{max-height:92px}
+.dim{background:rgba(27,27,30,.72);flex:1;display:flex;align-items:center;padding:14px}
+.dlg{background:#fff;border:2px solid var(--navy);border-radius:24px;overflow:hidden;width:100%;text-align:center;font-weight:700}
+.dlg .hd{background:var(--sky);color:var(--navy);padding:14px;font-size:24px;font-weight:900;line-height:1.35}
+.dlg .hd.e{background:var(--pink);color:#93000A}
+.dlg .hd svg{display:block;height:130px;margin:0 auto 8px;max-width:100%}
+.dlg .bd{padding:16px 18px 18px;display:grid;gap:12px}
+pre{font-family:VT323,Consolas,monospace;line-height:1.05;font-size:19px;white-space:pre;display:inline-block;text-align:left;margin:6px auto;font-weight:400}
+.say pre{font-size:16px;margin:0}.pan pre{font-size:15px}.pan pre.f{font-size:28px;display:none}body.ascii .pan pre.f{display:block;text-align:center}
+.old{display:none}
+body.ascii .old{display:inline-block}body.ascii br.old{display:inline}body.ascii .say .old{display:block;flex:none}body.ascii .new{display:none!important}
+.hero{position:relative;background:var(--navy);color:#fff;text-align:center;flex:none;height:300px;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .ma{position:relative;font-size:118px;font-weight:900;line-height:1;padding-top:22px}
+.hero .cap{position:absolute;left:0;right:0;bottom:12px;font-size:23px;font-weight:900}
+.warn{background:var(--sand);color:var(--sandink);font-weight:700;text-align:center;padding:6px 14px;font-size:20px;line-height:1.35}
+@keyframes a1{0%,30%{opacity:1}33%,100%{opacity:0}}@keyframes a2{0%,30%{opacity:0}33%,63%{opacity:1}66%,100%{opacity:0}}@keyframes a3{0%,63%{opacity:0}66%,100%{opacity:1}}
+.g1{animation:a1 3s step-end infinite}.g2{animation:a2 3s step-end infinite}.g3{animation:a3 3s step-end infinite}
+@media (prefers-reduced-motion:reduce){.g1,.g2{animation:none;opacity:0}.g3{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<h1>시니어 예매 모드 그림 시안</h1>
+<p>아스키 그림을 직접 그린 그림으로 바꾼 모습입니다. 짤 문구와 버튼 이름은 그대로입니다. 대학 과제용 시제품이며 롯데자이언츠의 공식 서비스가 아닙니다.</p>
+</div></header>
+<div class="bar"><div class="in"><span>그림 바꿔 보기</span><div class="seg"><button type="button" id="bn" aria-pressed="true">새 그림</button><button type="button" id="bo" aria-pressed="false">지금 (아스키)</button></div></div></div>
+<main><div class="in" id="app"></div></main>
+<script>
+const ART={"maegi":{"default":"   \\_|_/\n  .-\"\"\"-.\n /_______\\\n | o   o |\n  \\  V  /\n /|     |\\\n(_|_____|_)\n   ^^ ^^","happy":"   \\_|_/\n  .-\"\"\"-.\n /_______\\\n | ^   ^ |\n  \\  V  /\n /|     |\\\n(_|_____|_)\n   ^^ ^^","cheer":"   \\_|_/\n  .-\"\"\"-.\n /_______\\\n | >   \u003c |\n  \\  V  /\n /|     |\\\n(_|_____|_)\n   ^^ ^^","sad":"   \\_|_/\n  .-\"\"\"-.\n /_______\\\n | T   T |\n  \\  V  /\n /|     |\\\n(_|_____|_)\n   ^^ ^^","serious":"   \\_|_/\n  .-\"\"\"-.\n /_______\\\n | -   - |\n  \\  V  /\n /|     |\\\n(_|_____|_)\n   ^^ ^^"},"BAG":"    \\_|_/\n  .'     '.\n /         \\\n|           |\n \\         /\n  '._____.'","BUTTON_PRESS":"        _\n       | |\n       | |\n    _  | |_ _\n   | |_| | | |\n   |         |\n    \\       /\n  ___\\_____/___\n /             \\\n/_______________\\\n|_______________|","HAND_BALL":"  O        O\n /|\\_ o  _/|\\\n / \\      / \\","HAND_TICKET":"  O  ____   O\n /|\\|TIX|_/|\\\n / \\|___| / \\","SEASONS":[{"season":"봄","face":"\\(^o^)/","line":"봄데"},{"season":"여름","face":"(-_-)","line":"음.."},{"season":"가을","face":"(T_T)","line":"내년에"},{"season":"겨울","face":"(o_o)?","line":"표는?"}],"ONE_PERSON":"  O\n /|\\\n / \\","TWO_PEOPLE":"  O    O\n /|\\  /|\\\n / \\  / \\","FIELD":"     2B\n     /\\\n    /  \\\n3B /    \\ 1B\n   \\    /\n    \\  /\n     \\/\n    HOME","HAPPY_FACE":" \\  \\   |   /  /\n  \\  \\  |  /  /\n --  .-------.  --\n---  | ^   ^ |  ---\n --  | \\___/ |  --\n     '-------'\n  /  /  |  \\  \\\n /  /   |   \\  \\","CHEERING":" \\O/   \\O/   \\O/\n  |     |     |\n / \\   / \\   / \\","ID_CARD":"+------------------+\n|  ==========      |\n|                  |\n|  (o_o)  =======  |\n|  /| |\\  =====    |\n|         =======  |\n+------------------+","PHONE_CALL":"  O                O\n /|\\[]  ~ ~ ~  []/|\\\n / \\              / \\"};
+const N='#041E42',W='#FFFFFF',R='#D00F31',O='#FF9A3D',B='#D7E2FF',G='#146C2E',GL='#D3F3D9',S='#FFE8C7',L='#C4C6CF',P='#FFDAD6';
+const st=`stroke="${N}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"`;
+const svg=(w,h,body,label)=>`<svg class="new" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${body}</svg>`;
+const at=(x,y,s,body)=>`<g transform="translate(${x} ${y}) scale(${s})">${body}</g>`;
+const old=(a)=>!a?'':`<pre class="old" aria-hidden="true">${a.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre>`;
+const flip=(b)=>`<g transform="translate(160 0) scale(-1 1)">${b}</g>`;
+
+/* 매기: 160 x 172 */
+function bag(){return `<path d="M80 26C70 6 54 4 50 12c-3 8 12 16 30 14ZM80 26c10-20 26-22 30-14 3 8-12 16-30 14Z" fill="${O}" ${st}/>
+<path d="M36 70C24 40 52 24 80 24s56 16 44 46c-10 7-78 7-88 0Z" fill="${O}" ${st}/>
+<path d="M58 42c-7 6-9 12-8 18M80 36v10M102 42c7 6 9 12 8 18" fill="none" ${st}/>`}
+function face(m){
+ const dot=`<circle cx="62" cy="90" r="5" fill="${N}"/><circle cx="98" cy="90" r="5" fill="${N}"/>`;
+ const e={default:dot,happy:`<path d="M54 92q8-10 16 0M90 92q8-10 16 0" fill="none" ${st}/>`,
+ cheer:`<path d="M55 84l12 7-12 7M105 84l-12 7 12 7" fill="none" ${st}/>`,
+ sad:`<path d="M54 88q8 8 16 0M90 88q8 8 16 0" fill="none" ${st}/><path d="M60 100c-5 8-5 12 0 12s5-4 0-12ZM102 100c-5 8-5 12 0 12s5-4 0-12Z" fill="${B}" stroke="${N}" stroke-width="3"/>`,
+ serious:`${dot}<path d="M52 78l18 5M108 78l-18 5" fill="none" ${st}/>`}[m];
+ const mouth=(m==='happy'||m==='cheer')?`<path d="M68 101q12-6 24 0-3 18-12 18t-12-18Z" fill="${O}" ${st}/>`:`<path d="M69 103q11-8 22 0-5 11-11 11t-11-11Z" fill="${O}" ${st}/>`;
+ const cheek=m==='sad'||m==='serious'?'':`<circle cx="48" cy="104" r="6" fill="${P}"/><circle cx="112" cy="104" r="6" fill="${P}"/>`;
+ return e+cheek+mouth}
+function maegi(m='default',extra=''){
+ const down=`<path d="M34 108C14 116 8 136 14 152c14-1 24-10 28-24Z" fill="${N}" ${st}/>`;
+ const up=`<path d="M36 124C14 118 1 98 5 78c18 2 32 14 38 30Z" fill="${N}" ${st}/>`;
+ const w=m==='cheer'||m==='happy'?up:down;
+ return `<path d="M66 158v10h-8M94 158v10h8" fill="none" ${st}/>
+ <path d="M38 66C36 92 28 108 28 128c0 24 24 32 52 32s52-8 52-32c0-20-8-36-10-62Z" fill="${W}" ${st}/>
+ ${w}${flip(w)}${bag()}${face(m)}${extra}`}
+const ball=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${W}" ${st}/><path d="M${x-r*.55} ${y-r*.7}q${r*.6} ${r*.7} 0 ${r*1.4}M${x+r*.55} ${y-r*.7}q${-r*.6} ${r*.7} 0 ${r*1.4}" fill="none" stroke="${R}" stroke-width="3" stroke-linecap="round"/>`;
+const ticket=(x,y,rot=0,s=1)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-36-20h72v12a8 8 0 0 0 0 16v12h-72V8a8 8 0 0 0 0-16Z" fill="${W}" ${st}/><path d="M16-18v36" stroke="${N}" stroke-width="3" stroke-dasharray="4 6"/><path d="M-24-6h28M-24 6h18" ${st}/></g>`;
+const limb=(d,c)=>`<path d="${d}" fill="none" stroke="${N}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+/* 사람: 가운데 x=0, 위 y=0, 높이 약 120. arms: [왼팔, 오른팔] 경로 */
+function fan({senior=false,shirt=W,arms=['M-20 58L-32 84','M20 58L32 84'],happy=true,legs=true}={}){
+ const hair=senior?`<g fill="${W}" ${st}><circle cx="-17" cy="16" r="9"/><circle cx="17" cy="16" r="9"/><circle cx="-10" cy="5" r="10"/><circle cx="10" cy="5" r="10"/><circle cx="0" cy="1" r="10"/></g>`:'';
+ const top=senior?`<path d="M-17 15q17-12 34 0" fill="none" ${st}/>`:`<path d="M-20 24C-22-2 22-2 20 24q-8-10-18-10t-22 10Z" fill="${N}" ${st}/>`;
+ const eyes=happy?`<path d="M-11 25q4-6 8 0M3 25q4-6 8 0" fill="none" stroke="${N}" stroke-width="3" stroke-linecap="round"/>`:`<circle cx="-7" cy="25" r="2.6" fill="${N}"/><circle cx="7" cy="25" r="2.6" fill="${N}"/>`;
+ return `${legs?limb('M-9 98V118','#C4C6CF')+limb('M9 98V118','#C4C6CF'):''}${hair}
+ <path d="M-24 104V64c0-14 10-20 24-20s24 6 24 20v40Z" fill="${shirt}" ${st}/>${arms.map(a=>limb(a,shirt)).join('')}
+ <circle cx="0" cy="24" r="20" fill="${W}" ${st}/>${top}${eyes}<path d="M-6 33q6 6 12 0" fill="none" stroke="${N}" stroke-width="3" stroke-linecap="round"/>`}
+
+const I={};
+I.home=svg(160,172,maegi('default'),'봉다리를 쓴 갈매기 매기');
+I.fam=svg(160,172,maegi('cheer'),'날개를 든 매기');
+I.press=svg(320,160,`<path d="M88 132h144v16H88Z" fill="${N}" ${st}/><path d="M104 132v-12c0-16 24-26 56-26s56 10 56 26v12Z" fill="${W}" ${st}/>
+<path d="M146 100V28c0-15 24-15 24 0v36l30 7c12 3 16 10 14 20l-6 24h-44Z" fill="${B}" ${st}/><path d="M146 100c-12-14-22-12-22-4 0 6 12 18 22 24M184 68v14M198 72v14" fill="${B}" ${st}/>
+<path d="M84 96L66 84M78 116H56M236 96l18-12M242 116h22" stroke="${R}" stroke-width="5" stroke-linecap="round"/>`,'손가락이 커다란 버튼을 누르는 그림');
+const hp=(x,y)=>`<rect x="${x-6}" y="${y-13}" width="12" height="26" rx="4" fill="${N}" ${st}/>`;
+I.call=svg(320,140,at(74,14,1,fan({shirt:N,arms:['M-20 58L-32 84','M20 60L38 50L27 30'],happy:true})+hp(26,24))+at(246,14,1,fan({senior:true,arms:['M-20 60L-38 50L-27 30','M20 58L32 84']})+hp(-26,24))+
+`<path d="M132 50q8 12 0 24M146 42q14 20 0 40M188 50q-8 12 0 24M174 42q-14 20 0 40" fill="none" stroke="${R}" stroke-width="5" stroke-linecap="round"/>`,'자녀와 어머니가 서로 통화하는 그림');
+const give=(item)=>at(36,8,.8,fan({senior:true,arms:['M-20 58L-30 82','M20 60L46 60']}))+at(124,8,.8,fan({shirt:N,arms:['M-20 60L-46 60','M20 58L30 82']}))+item;
+I.g1=svg(160,108,give(ball(80,54,13)),'사람이 공을 건네는 그림');
+I.g2=svg(160,108,give(ticket(80,54,-8,.55)),'사람이 표를 건네는 그림');
+const head=(m,x)=>svg(150,96,at(4,0,.55,maegi(m))+x,'');
+I.s1=head('happy',`<g transform="translate(122 34)" fill="${P}" stroke="${N}" stroke-width="3">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-12" rx="7" ry="10" transform="rotate(${a})"/>`).join('')}<circle r="5" fill="${S}"/></g>`);
+I.s2=head('serious',`<g transform="translate(122 34)"><circle r="12" fill="${S}" ${st}/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0-19v-6" transform="rotate(${a})" ${st}/>`).join('')}</g>`);
+I.s3=head('sad',`<g transform="translate(122 38) rotate(25)"><path d="M0-24C18-10 16 10 0 18-16 10-18-10 0-24Z" fill="${S}" ${st}/><path d="M0-10v38" ${st}/></g>`);
+I.s4=head('default',`<g transform="translate(122 36)" ${st}>${[0,60,120].map(a=>`<path d="M0-22v44M-6-17l6 6 6-6M-6 17l6-6 6 6" fill="none" transform="rotate(${a})"/>`).join('')}</g>`);
+const upA=['M-20 62L-38 40L-34 14','M20 62L38 40L34 14'];
+I.one=svg(130,132,at(65,8,1,fan({senior:true,arms:['M-20 58L-32 84','M20 62L38 40L34 14']}))+ball(103,14,11),'한 명이 공을 들고 있는 그림');
+I.twoP=svg(170,132,at(48,8,1,fan({senior:true,arms:['M-20 62L-36 42L-30 16','M20 58L36 78']}))+at(120,8,1,fan({shirt:N,arms:['M-20 58L-36 78','M20 62L36 42L30 16']})),'시니어와 가족이 함께 응원하는 그림');
+/* 구역 위치: 왼쪽(3루 쪽) 관중석에 가~라 */
+I.field=svg(320,190,`<path d="M160 178L70 88C96 40 224 40 250 88Z" fill="${G}" ${st}/><path d="M160 168l-44-44 44-44 44 44Z" fill="${S}" ${st}/><path d="M160 146l-22-22 22-22 22 22Z" fill="${GL}" stroke="${N}" stroke-width="3"/>
+${[[160,80],[116,124],[204,124],[160,168]].map(([x,y])=>`<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="${W}" stroke="${N}" stroke-width="3" transform="rotate(45 ${x} ${y})"/>`).join('')}<circle cx="160" cy="124" r="5" fill="${W}" stroke="${N}" stroke-width="3"/>
+<path d="M272 82l-92 96M266 70C230 14 90 14 54 70" fill="none" stroke="${L}" stroke-width="14" stroke-linecap="round"/>
+${['가','나','다','라'].map((z,i)=>{const x=42+i*25,y=86+i*26;return `<g transform="translate(${x} ${y}) rotate(46)"><rect x="-17" y="-15" width="34" height="30" rx="6" fill="${N}"/></g><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" font-weight="900" fill="${W}">${z}</text>`}).join('')}
+<text x="76" y="64" font-size="0"></text>`,'위에서 본 야구장. 왼쪽 3루 쪽 관중석에 가, 나, 다, 라 구역이 차례로 있음');
+I.good=svg(320,164,at(56,0,.95,maegi('happy'))+`<g transform="translate(246 74) rotate(-10)">${[0,45,90,135,180,225,270,315].map(a=>`<circle cx="0" cy="-32" r="14" fill="${W}" stroke="${R}" stroke-width="4" transform="rotate(${a})"/>`).join('')}<circle r="33" fill="${W}" stroke="${R}" stroke-width="4"/><path d="M-16 0l11 12 21-24" fill="none" stroke="${R}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`,'매기가 칭찬 도장 옆에서 웃는 그림');
+const conf=[[20,20,R],[52,8,W],[108,14,N],[150,6,R],[208,12,W],[262,8,N],[300,22,R],[286,60,W],[34,66,N]].map(([x,y,c],i)=>`<rect x="${x-4}" y="${y-6}" width="8" height="13" rx="2" fill="${c}" transform="rotate(${i*37} ${x} ${y})"/>`).join('');
+I.cheer=svg(320,150,conf+at(72,26,1,fan({senior:true,arms:upA}))+at(248,26,1,fan({shirt:N,arms:upA}))+at(106,12,.68,maegi('cheer')),'시니어와 가족, 매기가 함께 만세하는 그림');
+I.wait=svg(160,172,maegi('serious',ticket(80,140,-6,.8)),'표를 안고 있는 비장한 매기');
+I.none=svg(320,150,at(60,0,.86,maegi('sad'))+`<g transform="translate(238 84) rotate(8)"><path d="M-44-25h88v15a10 10 0 0 0 0 20v15h-88V10a10 10 0 0 0 0-20Z" fill="none" stroke="${N}" stroke-width="4" stroke-dasharray="8 8"/><text y="9" text-anchor="middle" font-size="26" font-weight="900" fill="${N}">?</text></g>`,'빈 표 옆에서 우는 매기');
+I.phone=svg(160,172,maegi('happy',`<path d="M34 88C30 50 130 50 126 88" fill="none" ${st}/><rect x="26" y="80" width="16" height="26" rx="7" fill="${N}"/><rect x="118" y="80" width="16" height="26" rx="7" fill="${N}"/><path d="M34 106q4 20 26 18" fill="none" ${st}/><circle cx="62" cy="124" r="5" fill="${R}"/>`),'머리에 전화 받는 기계를 쓴 매기');
+I.id=svg(320,150,`<rect x="62" y="12" width="196" height="126" rx="14" fill="${W}" ${st}/><path d="M62 26a14 14 0 0 1 14-14h168a14 14 0 0 1 14 14v12H62Z" fill="${N}" ${st}/><rect x="78" y="52" width="70" height="72" rx="8" fill="${B}" ${st}/><svg x="80" y="54" width="66" height="68" viewBox="-34 -14 68 70">${fan({senior:true,legs:false,arms:[]})}</svg>
+<path d="M166 62h72M166 82h50M166 102h62" stroke="${L}" stroke-width="8" stroke-linecap="round"/><circle cx="248" cy="124" r="19" fill="${GL}" ${st}/><path d="M239 124l7 7 12-14" fill="none" ${st}/>`,'시니어의 얼굴이 있는 커다란 신분증');
+I.ask=svg(160,172,maegi('happy',`<g transform="translate(80 142) rotate(-8)"><rect x="-26" y="-16" width="52" height="32" rx="4" fill="${W}" ${st}/><path d="M-26-14L0 5l26-19" fill="none" ${st}/></g>`),'편지를 든 매기');
+I.bag=svg(320,150,`<g class="g1"><g transform="translate(160 118) scale(.55 .5) translate(-80 -70)">${bag()}</g></g><g class="g2"><g transform="translate(160 122) scale(1.05) translate(-80 -70)">${bag()}</g></g><g class="g3"><g transform="translate(160 136) scale(1.75 1.72) translate(-80 -72)">${bag()}</g></g>`,'봉다리에 바람이 들어가는 그림');
+I.empty=svg(320,130,`<path d="M160 24c0-10 6-16 14-18" fill="none" ${st}/><path d="M160 22c-20-18-44-12-50 2 18 12 38 10 50-2Z" fill="${GL}" ${st}/>${[[4,34],[3,58],[2,82],[1,106]].map(([n,y])=>Array.from({length:n},(_,i)=>`<circle cx="${160+(i-(n-1)/2)*28}" cy="${y}" r="12" fill="none" stroke="${N}" stroke-width="3.5" stroke-dasharray="6 6"/>`).join('')).join('')}<path d="M88 122h144" ${st}/>`,'포도알이 하나도 남지 않은 포도송이');
+I.bye=svg(320,140,at(60,0,.8,maegi('sad'))+ticket(238,50,-18,1)+`<path d="M180 84q14 10 28 0M196 104q14 10 28 0" fill="none" ${st}/>`,'날아가는 표를 보며 우는 매기');
+/* 화면 1: 야간 구장 */
+const tower=(x,f)=>`<path d="M${x} 250V96" stroke="${B}" stroke-width="6"/><path d="M${x-22} 62h44v32h-44Z" fill="${B}"/>${[0,1,2].map(i=>[0,1].map(j=>`<circle cx="${x-14+i*14}" cy="${71+j*14}" r="5" fill="${W}"/>`).join('')).join('')}`;
+let crowd='';for(let r=0;r<4;r++)for(let i=0;i<30;i++){const x=6+i*12.4+(r%2)*6,y=196+r*11+Math.pow((x-180)/180,2)*-16;crowd+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.4" fill="${[W,B,R,B,W,L,B][(i*5+r*3)%7]}"/>`}
+I.hero=svg(360,300,`<path d="M-10 172Q180 206 370 172V310H-10Z" fill="#0D2F62"/>${tower(34)}${tower(326)}${crowd}<path d="M-10 236Q180 262 370 236V310H-10Z" fill="${G}"/>`,'조명이 켜진 야간 야구장과 관중석');
+
+const say=(i,a,t)=>`<div class="card say">${i}${old(a)}<p>${t}</p></div>`;
+const card=(i,a,t)=>`<div class="card">${i}${old(a)}<div>${t}<span class="rule new"></span></div></div>`;
+const phone=(id,name,body,note='',help=true)=>`<section class="cell"><b>${id} ${name}</b><div class="ph"><div class="nav"><i>이전</i><em>시제품</em><u>처음으로</u></div>${body}${help?'<div class="help"><span>전화 도움 · 사람이 받아요</span></div>':''}</div>${note?`<small>${note}</small>`:''}</section>`;
+const scr=(...x)=>`<div class="scr">${x.join('')}</div>`;const T=(t,s)=>`<div class="t">${t}</div>${s?`<div class="s">${s}</div>`:''}`;const btn=(t,c='')=>`<div class="b ${c}">${t}</div>`;
+const M=ART.maegi;
+document.getElementById('app').innerHTML=`
+<h2>안내 캐릭터 매기</h2><p class="lead">사직의 봉다리 응원에서 따온 우리만의 갈매기입니다. 표정 다섯 가지를 화면마다 나눠 씁니다.</p>
+<div class="moods">${[['default','기본'],['happy','신남'],['cheer','응원'],['sad','표 없음'],['serious','비장']].map(([m,n])=>`<div class="mood">${svg(160,172,maegi(m),n+' 표정의 매기')}${old(M[m])}<div>${n}</div></div>`).join('')}</div>
+<h2>들어가기와 등록</h2><p class="lead">화면 1만 그림을 크게 쓰고, 나머지는 160px 높이 안에 둡니다.</p><div class="grid">
+<section class="cell"><b>1 롯데 앱 예매</b><div class="ph"><div class="nav" style="padding:12px 18px;font-size:24px;font-weight:900">롯데 앱 예매<em>예시</em></div><div class="warn">대학 과제용 시제품이며 롯데자이언츠의 공식 서비스가 아닙니다</div><div class="hero">${I.hero}<div class="ma">마!</div><div class="cap">표 끊기, 뭐 이리 어렵노!</div></div><div class="scr">${btn('시니어 예매','r')}</div></div><small>조명 켜진 야간 구장으로 첫인상을 만듭니다.</small></section>
+${phone(2,'시니어 예매 홈',scr(say(I.home,M.default,'오셨능교! 자리 봐 놨심더. 앉기만 하이소.'),T('시니어 예매','오늘은 6월 8일 (월)이에요 (예시)'),btn('표 예매하기','r'),btn('내 표 보기')))}
+${phone(3,'시니어 등록',scr(card(I.press,ART.BUTTON_PRESS,'딸깍!'),T('시니어 등록','휴대폰으로 본인인증을 한 번만 하면 돼요'),btn('휴대폰 본인인증 하기','n')))}
+${phone('3-1','가족이 대신 신청',scr(card(I.call,ART.PHONE_CALL,'어무이, 전화 받으이소'),T('가족이 대신 신청','한 사람이 부모님을 2명까지 신청할 수 있어요'),btn('내 휴대폰으로 본인인증 하기','n')))}
+${phone(4,'가족 등록',scr(`<div class="card"><div class="two"><div class="pan">${I.g1}${old(ART.HAND_BALL)}<div>아 주라!</div></div><div class="pan">${I.g2}${old(ART.HAND_TICKET)}<div>어무이 주라!</div></div></div></div>`,T('대신 예매할 가족이 있나요?','2명까지 등록할 수 있어요'),btn('이 가족 등록하기','n')))}
+${phone(10,'매표소 안내',scr(card(I.id,ART.ID_CARD,'신분증만 챙기면 준비 끝!'),T('매표소 안내','사직야구장 매표소'),btn('시니어 예매로 돌아가기','n')),'',false)}
+</div>
+<h2>예매</h2><p class="lead">화면 6-3의 포도송이 좌석표는 이미 그림이라 그대로 둡니다.</p><div class="grid">
+${phone(5,'경기 선택',scr(`<div class="card"><div class="two">${[['봄','봄데','s1'],['여름','음..','s2'],['가을','내년에','s3'],['겨울','표는?','s4']].map(([a,b,k],i)=>`<div class="pan">${a}${I[k]}${old(ART.SEASONS[i].face).replace('"old"','"old f"')}<div>${b}</div></div>`).join('')}</div></div>`,T('어느 경기를 보실까요?')),'매기의 표정으로 사계절을 보여줍니다.')}
+${phone('6-1','인원 고르기',scr(T('몇 분이 가세요?'),...[['한 명','고독한 직관가','5,000원 (예시)',I.one,ART.ONE_PERSON],['두 명','효도 원정대','15,000원 (예시)',I.twoP,ART.TWO_PEOPLE]].map(([a,b,c,i,o])=>`<div style="border:2px solid var(--navy);border-radius:16px;overflow:hidden;background:#fff;flex:none"><div class="card" style="border-radius:0;display:flex;align-items:center;gap:10px;font-size:21px;padding:8px 14px">${i.replace('<svg','<svg style="height:96px;width:auto;margin:0"')}${old(o)}<span>“${b}”</span></div><div style="padding:8px 14px;font-weight:900;color:var(--navy);display:flex;justify-content:space-between"><span style="font-size:26px">${a}</span><span>${c}</span></div></div>`)))}
+${phone('6-2','구역 고르기',scr(`<div class="card" style="font-size:23px">오늘은 어느 자리가 명당일까요?<br class="old">${I.field.replace('<svg','<svg style="max-height:190px"')}${old(ART.FIELD.split("\n").map((l,i)=>(["","","[가]  ","[나]  ","[다]  ","[라]  ","","",""][i]||"      ")+l).join("\n"))}<div style="font-size:19px;font-weight:400">구역 위치는 예시예요</div></div>`,T('어느 구역에 앉으실까요?')),'구역 이름을 관중석 위에 직접 적어 위치를 바로 알 수 있습니다.')}
+${phone(7,'확인·결제',scr(card(I.good,ART.HAPPY_FACE,'참 잘 고르셨습니더!'),T('맞는지 확인해 주세요'),btn('15,000원 결제하기','r')))}
+${phone('알림','결제 중',`<div class="dim"><div class="dlg" style="background:var(--sky);color:var(--navy);padding:22px 14px">${I.bag}${old(ART.BAG)}<div style="font-size:25px;font-weight:900;margin:8px 0">봉다리에 바람 넣는 중</div>결제하고 있어요. 잠시만 기다려 주세요</div></div>`,'봉다리가 세 단계로 부풀어요. 시안에서는 계속 되풀이하지만 앱에서는 한 번만 움직입니다.')}
+${phone('알림','모두 팔린 경기',`<div class="dim"><div class="dlg"><div class="hd">${I.empty}포도밭이 텅 비었습니더</div><div class="bd">앱 표가 모두 팔렸어요. 경기 전날까지 취소된 자리는 앱에 다시 나와요.${btn('다른 경기 보기','n')}</div></div></div>`,'지금은 글자만 있는 알림입니다. 그림을 새로 더했습니다.')}
+</div>
+<h2>표와 도움</h2><p class="lead">도움 화면에서는 매기가 말풍선으로 안내합니다.</p><div class="grid">
+${phone(8,'예매 완료',scr(card(I.cheer,ART.CHEERING,'사직 간다는 게 숨긴다고 숨겨지는 것도 아니고'),T('예매 완료'),btn('처음으로 가기','n')))}
+${phone('8-1','내 표 보기 (표가 없을 때)',scr(card(I.none,'','1화부터 없는 이야기'),T('내 표 보기','아직 예매한 표가 없어요'),btn('표 예매하기','r')),'지금은 글자만 있는 화면입니다. 그림을 새로 더했습니다.')}
+${phone('8-2','표 받기',scr(say(I.wait,M.serious,'쪼매만 기다리이소.'),T('표 받기'),`<div class="b" style="text-align:left;font-weight:400;color:var(--ink)">표를 받을 수 있는 시각<br><b style="font-size:25px;color:var(--navy)">6월 13일 (토) 오후 5시부터</b></div>`,btn('예매 취소','d')))}
+${phone('알림','예매 취소',`<div class="dim"><div class="dlg"><div class="hd e">${I.bye}이 표, 진짜 보내 줄 낍니꺼?</div><div class="bd">6월 14일 예매를 취소할까요?${btn('예매 취소하기','d')}${btn('그대로 두기','n')}</div></div></div>`,'지금은 글자만 있는 알림입니다. 그림을 새로 더했습니다.')}
+${phone(9,'전화 도움',scr(say(I.phone,M.cheer,'여보세요, 제가 도와드리겠심더'),T('상담원과 바로 연결됩니다','자동 안내 없이 사람이 바로 받아요'),`<div class="b" style="text-align:left">이렇게 말씀하세요<br><b style="font-size:25px;font-weight:900">“자리 고르기에 있어요”</b></div>`),'',false)}
+${phone(11,'글자로 문의하기',scr(say(I.ask,M.happy,'예매가 궁금하면 편하게 물어보이소'),T('글자로 문의하기','궁금한 것을 누르거나 직접 써 주세요'),btn('가족도 같이 갈 수 있나요?'),btn('표는 언제 받나요?')),'',false)}
+</div>`;
+const set=(o)=>{document.body.classList.toggle('ascii',o);bn.setAttribute('aria-pressed',!o);bo.setAttribute('aria-pressed',o)};
+const bn=document.getElementById('bn'),bo=document.getElementById('bo');bn.onclick=()=>set(false);bo.onclick=()=>set(true);
+</script>
+</body>
+</html>

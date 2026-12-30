@@ -1,10 +1,22 @@
 'use client'
 
-import { MapPin, Ticket, Users, CalendarDays } from 'lucide-react'
+import { CalendarDays, ChevronRight, Circle, CircleCheck, MapPin, Ticket, Users, type LucideIcon } from 'lucide-react'
 import { SENIOR, TODAY_LABEL } from '@/lib/senior-data'
 import { cn } from '@/lib/utils'
 import { useSenior } from '../store'
 import { BigButton, DemoBox, Maegi, ScreenBody, ScreenTitle } from '../ui'
+
+function MenuButton({ icon: Icon, onClick, children }: { icon: LucideIcon; onClick: () => void; children: string }) {
+  return (
+    <BigButton tone="outline" onClick={onClick} className="justify-start gap-3 rounded-2xl px-3 text-left">
+      <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent">
+        <Icon />
+      </span>
+      {children}
+      <ChevronRight aria-hidden="true" className="ml-auto" />
+    </BigButton>
+  )
+}
 
 export function HomeScreen() {
   const { state, actions } = useSenior()
@@ -50,23 +62,20 @@ export function HomeScreen() {
 
       <div className="flex flex-col gap-3">
         {(!familyMode || hasFamily) && (
-          <BigButton onClick={actions.startBooking} className="min-h-20 text-2xl">
+          <BigButton tone="cta" onClick={actions.startBooking} className="min-h-20 rounded-2xl">
             <CalendarDays aria-hidden="true" />
             표 예매하기
           </BigButton>
         )}
-        <BigButton tone="outline" onClick={() => actions.go('8-1')}>
-          <Ticket aria-hidden="true" />
+        <MenuButton icon={Ticket} onClick={() => actions.go('8-1')}>
           내 표 보기
-        </BigButton>
-        <BigButton tone="outline" onClick={actions.startFamilyRegister}>
-          <Users aria-hidden="true" />
+        </MenuButton>
+        <MenuButton icon={Users} onClick={actions.startFamilyRegister}>
           가족 등록
-        </BigButton>
-        <BigButton tone="outline" onClick={() => actions.go('10')}>
-          <MapPin aria-hidden="true" />
+        </MenuButton>
+        <MenuButton icon={MapPin} onClick={() => actions.go('10')}>
           매표소 안내
-        </BigButton>
+        </MenuButton>
       </div>
 
       <DemoBox>
@@ -78,6 +87,7 @@ export function HomeScreen() {
             ] as const
           ).map(([mode, label]) => {
             const active = state.viewMode === mode
+            const Mark = active ? CircleCheck : Circle
             return (
               <button
                 key={mode}
@@ -86,11 +96,11 @@ export function HomeScreen() {
                 aria-checked={active}
                 onClick={() => actions.setViewMode(mode)}
                 className={cn(
-                  'min-h-14 rounded-xl border-2 border-primary px-2 text-xl font-bold',
-                  active ? 'bg-primary text-primary-foreground' : 'bg-card text-primary',
+                  'flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg border-2 px-2 py-2 text-xl font-bold text-primary',
+                  active ? 'border-primary bg-accent' : 'border-edge bg-card',
                 )}
               >
-                {active ? '● ' : '○ '}
+                <Mark aria-hidden="true" className="size-6" />
                 {label}
               </button>
             )

@@ -1,18 +1,12 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Noto_Sans_KR, VT323 } from 'next/font/google'
+import { Noto_Sans_KR } from 'next/font/google'
 import './globals.css'
 
 const notoSansKr = Noto_Sans_KR({
   subsets: ['latin'],
   weight: ['400', '500', '700', '900'],
   variable: '--font-noto-kr',
-})
-
-const vt323 = VT323({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-ascii',
 })
 
 export const metadata: Metadata = {
@@ -28,7 +22,7 @@ export const viewport: Viewport = {
   // 자판이 올라오면 화면 높이를 줄여, 본문을 끝까지 넘겨볼 수 있게 한다.
   interactiveWidget: 'resizes-content',
   colorScheme: 'light',
-  themeColor: '#0B2147',
+  themeColor: '#041E42',
 }
 
 export default function RootLayout({
@@ -37,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="ko" className={`bg-primary ${notoSansKr.variable} ${vt323.variable}`}>
+    <html lang="ko" className={`bg-primary ${notoSansKr.variable}`}>
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

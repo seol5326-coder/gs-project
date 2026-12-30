@@ -14,14 +14,14 @@ export function PhoneScreen() {
       <figure data-meme className="flex flex-col gap-3 rounded-2xl bg-meme p-4 text-meme-foreground">
         <ul aria-label="지워진 자동 안내" className="flex flex-col gap-1">
           {IVR_LINES.map((line, i) => (
-            <li key={line} className="text-xl font-bold line-through decoration-accent decoration-4"
+            <li key={line} className="text-xl font-bold line-through decoration-destructive decoration-4"
               style={{ paddingLeft: i * 12 }}>
               <span className="sr-only">지워짐: </span>
               {line}
             </li>
           ))}
         </ul>
-        <Maegi mood="cheer" say="여보세요, 제가 도와드리겠심더" />
+        <Maegi mood="happy" item="headset" say="여보세요, 제가 도와드리겠심더" />
       </figure>
 
       <ScreenTitle sub="자동 안내 없이 사람이 바로 받아요">상담원과 바로 연결됩니다</ScreenTitle>
@@ -32,14 +32,14 @@ export function PhoneScreen() {
       </div>
 
       <div className="flex flex-col gap-3">
-        <div className="flex flex-col gap-2 rounded-2xl bg-card p-4">
-          <p className="flex items-center gap-2 text-xl font-bold text-primary">
+        <div className="flex flex-col gap-2 rounded-2xl bg-success p-4 text-success-foreground">
+          <p className="flex items-center gap-2 text-xl font-bold">
             <Check aria-hidden="true" className="size-6" />
             도와드려요
           </p>
           <p className="text-xl leading-relaxed">등록, 경기 고르기, 자리 고르기</p>
         </div>
-        <div className="flex flex-col gap-2 rounded-2xl border-2 border-dashed border-foreground bg-card p-4">
+        <div className="flex flex-col gap-2 rounded-2xl border-2 border-dashed border-edge bg-card p-4">
           <p className="flex items-center gap-2 text-xl font-bold text-destructive">
             <X aria-hidden="true" className="size-6" />
             대신 못 해요
