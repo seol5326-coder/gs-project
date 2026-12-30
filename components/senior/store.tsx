@@ -5,9 +5,12 @@ import {
   FAMILY_CANDIDATES,
   MAX_FAMILY,
   OPEN_GAME_ID,
+  SENIOR,
   availableSeats,
+  formatPhone,
   getGame,
   getZone,
+  isPhone,
   totalFor,
   type FamilyMember,
   type ScreenId,
@@ -46,6 +49,8 @@ export type Registration = 'none' | 'waiting' | 'done'
 /** 브라우저에 저장하는 내용. 새로고침해도 남는다. */
 type SavedState = {
   registration: Registration
+  /** 등록 화면에서 고칠 수 있다. 처음에는 예시 값이다. */
+  senior: { name: string; phone: string }
   family: FamilyMember[]
   viewMode: 'senior' | 'family'
   tickets: Ticket[]
@@ -73,6 +78,7 @@ const INITIAL: AppState = {
   screen: '1',
   history: [],
   registration: 'none',
+  senior: { name: SENIOR.name, phone: SENIOR.phone },
   family: [],
   viewMode: 'senior',
   afterFamily: '5',
@@ -106,11 +112,18 @@ function isReadableTicket(t: Ticket | null) {
   )
 }
 
+/** 비워 두었거나 쓰다 만 값은 예시로 되돌린다. 매표소 등록처럼 입력을 확인하지 않는 길도 있다. */
+function cleanSenior(senior: Partial<SavedState['senior']> | undefined): SavedState['senior'] {
+  const name = typeof senior?.name === 'string' ? senior.name.trim() : ''
+  const phone = typeof senior?.phone === 'string' ? senior.phone : ''
+  return { name: name || SENIOR.name, phone: isPhone(phone) ? formatPhone(phone) : SENIOR.phone }
+}
+
 function readSaved(): Partial<SavedState> {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as SavedState | null
     if (!saved || !Array.isArray(saved.family) || !Array.isArray(saved.tickets)) return {}
-    return { ...saved, tickets: saved.tickets.filter(isReadableTicket) }
+    return { ...saved, senior: cleanSenior(saved.senior), tickets: saved.tickets.filter(isReadableTicket) }
   } catch {
     return {}
   }
@@ -169,6 +182,7 @@ function prepareFor(s: AppState, to: ScreenId): AppState {
   const bookingFlow: ScreenId[] = ['5', '6-1', '6-2', '6-3', '7', '8', '8-1', '8-2']
   if (bookingFlow.includes(to)) {
     next.registration = 'done'
+    next.senior = cleanSenior(next.senior)
     if (next.family.length === 0) next.viewMode = 'senior'
   }
   if (['6-1', '6-2', '6-3', '7'].includes(to)) next.gameId ??= OPEN_GAME_ID
@@ -193,11 +207,11 @@ function useSeniorState() {
     setLoaded(true)
   }, [])
 
-  const { registration, family, viewMode, tickets, ticketSerial, within24h, phoneOpen } = state
+  const { registration, senior, family, viewMode, tickets, ticketSerial, within24h, phoneOpen } = state
   useEffect(() => {
     if (!loaded) return
-    writeSaved({ registration, family, viewMode, tickets, ticketSerial, within24h, phoneOpen })
-  }, [loaded, registration, family, viewMode, tickets, ticketSerial, within24h, phoneOpen])
+    writeSaved({ registration, senior, family, viewMode, tickets, ticketSerial, within24h, phoneOpen })
+  }, [loaded, registration, senior, family, viewMode, tickets, ticketSerial, within24h, phoneOpen])
 
   const later = useCallback((fn: () => void) => {
     if (timer.current) clearTimeout(timer.current)
@@ -252,20 +266,29 @@ function useSeniorState() {
           return goTo({ ...s, afterFamily: '2' }, to)
         }),
 
+      setSenior: (change: Partial<SavedState['senior']>) =>
+        setState((s) => ({ ...s, senior: { ...s.senior, ...change } })),
       completeRegistration: () =>
-        setState((s) => ({ ...s, registration: 'done', overlay: { kind: 'registered' } })),
+        setState((s) => ({
+          ...s,
+          senior: cleanSenior(s.senior),
+          registration: 'done',
+          overlay: { kind: 'registered' },
+        })),
       finishRegistration: () =>
         setState((s) => ({ ...s, overlay: null, screen: '4', history: ['1', '2'] })),
       demoRegister: () =>
         setState((s) => ({
           ...s,
+          senior: cleanSenior(s.senior),
           registration: 'done',
           afterFamily: '5',
           screen: '4',
           history: ['1', '2'],
         })),
 
-      applyByFamily: () => setState((s) => ({ ...s, registration: 'waiting' })),
+      applyByFamily: () =>
+        setState((s) => ({ ...s, senior: cleanSenior(s.senior), registration: 'waiting' })),
       agreeByPhone: () =>
         setState((s) => {
           const applicant = FAMILY_CANDIDATES[0]

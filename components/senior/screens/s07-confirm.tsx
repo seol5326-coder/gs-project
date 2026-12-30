@@ -1,6 +1,6 @@
 'use client'
 
-import { SENIOR, getGame, seatsLabel, totalFor, won } from '@/lib/senior-data'
+import { getGame, seatsLabel, totalFor, won } from '@/lib/senior-data'
 import { cn } from '@/lib/utils'
 import { PraiseArt } from '../art'
 import { ticketsLabel, useSenior } from '../store'
@@ -14,7 +14,7 @@ export function ConfirmScreen() {
   const total = totalFor(count)
 
   const recipients = [
-    { id: 'self', label: `${SENIOR.name} 님 (본인)` },
+    { id: 'self', label: `${state.senior.name} 님 (본인)` },
     ...state.family.map((f) => ({ id: f.id, label: `${f.relation} ${f.name} 님` })),
   ]
 
@@ -56,7 +56,7 @@ export function ConfirmScreen() {
                 onChange={() => actions.setRecipient(r.id)}
                 className="size-7 shrink-0 accent-primary"
               />
-              {r.label}
+              <span className="min-w-0 [overflow-wrap:anywhere]">{r.label}</span>
             </label>
           )
         })}

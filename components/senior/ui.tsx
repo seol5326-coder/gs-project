@@ -150,7 +150,7 @@ export function InfoList({ rows }: { rows: { label: string; value: React.ReactNo
       {rows.map((row) => (
         <div key={row.label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
           <dt className="text-xl text-muted-foreground">{row.label}</dt>
-          <dd className="text-xl font-bold leading-relaxed tabular-nums">{row.value}</dd>
+          <dd className="min-w-0 text-xl font-bold leading-relaxed tabular-nums [overflow-wrap:anywhere]">{row.value}</dd>
         </div>
       ))}
     </dl>

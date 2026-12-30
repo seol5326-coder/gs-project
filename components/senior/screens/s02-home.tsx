@@ -1,7 +1,7 @@
 'use client'
 
 import { CalendarDays, ChevronRight, Circle, CircleCheck, MapPin, Ticket, Users, type LucideIcon } from 'lucide-react'
-import { SENIOR, TODAY_LABEL } from '@/lib/senior-data'
+import { TODAY_LABEL } from '@/lib/senior-data'
 import { cn } from '@/lib/utils'
 import { useSenior } from '../store'
 import { BigButton, DemoBox, Maegi, ScreenBody, ScreenTitle } from '../ui'
@@ -40,7 +40,7 @@ export function HomeScreen() {
         <div className="flex flex-col gap-3 rounded-2xl border-2 border-primary bg-card p-4">
           <p className="text-2xl font-black">동의를 기다리고 있어요</p>
           <p className="text-xl leading-relaxed">
-            {SENIOR.name} 님이 전화로 동의하면 등록이 끝나요. 그 전에는 예매할 수 없어요
+            {state.senior.name} 님이 전화로 동의하면 등록이 끝나요. 그 전에는 예매할 수 없어요
           </p>
           <BigButton onClick={() => actions.go('3-1')}>신청한 내용 보기</BigButton>
         </div>

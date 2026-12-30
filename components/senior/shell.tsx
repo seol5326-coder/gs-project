@@ -1,7 +1,7 @@
 'use client'
 
 import { ArrowLeft, Check, House, MessageSquareText, Phone } from 'lucide-react'
-import { SCREENS, SENIOR, type ScreenId } from '@/lib/senior-data'
+import { SCREENS, type ScreenId } from '@/lib/senior-data'
 import { cn } from '@/lib/utils'
 import { useSenior } from './store'
 
@@ -36,7 +36,7 @@ export function TopNav() {
       </nav>
       {familyMode && (
         <p className="bg-accent px-4 py-2 text-center text-xl font-bold text-accent-foreground">
-          {SENIOR.name} 님 대신 예매 중
+          {state.senior.name} 님 대신 예매 중
         </p>
       )}
     </header>

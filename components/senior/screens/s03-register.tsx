@@ -1,10 +1,9 @@
 'use client'
 
-import { ShieldCheck } from 'lucide-react'
-import { SENIOR } from '@/lib/senior-data'
 import { PressArt } from '../art'
+import { SeniorForm } from '../senior-form'
 import { useSenior } from '../store'
-import { BigButton, ExampleTag, InfoList, MemeCard, ScreenBody, ScreenTitle } from '../ui'
+import { BigButton, ExampleTag, MemeCard, ScreenBody, ScreenTitle } from '../ui'
 
 export function RegisterScreen() {
   const { actions } = useSenior()
@@ -25,17 +24,11 @@ export function RegisterScreen() {
         <p className="text-xl font-bold">등록할 분</p>
         <ExampleTag />
       </div>
-      <InfoList
-        rows={[
-          { label: '이름', value: SENIOR.name },
-          { label: '휴대폰', value: SENIOR.phone },
-        ]}
+      <SeniorForm
+        phoneLabel="휴대폰"
+        submitLabel="휴대폰 본인인증 하기"
+        onSubmit={actions.completeRegistration}
       />
-
-      <BigButton onClick={actions.completeRegistration} className="min-h-16 text-2xl">
-        <ShieldCheck aria-hidden="true" />
-        휴대폰 본인인증 하기
-      </BigButton>
 
       <div className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-4">
         <p className="text-xl leading-relaxed">인증이 어려우면 매표소에서 신분증으로 등록하세요</p>
