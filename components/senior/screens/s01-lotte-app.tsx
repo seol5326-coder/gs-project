@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { GENERAL_GAMES } from '@/lib/senior-data'
 import { StadiumArt } from '../art'
 import { useSenior } from '../store'
@@ -59,6 +60,13 @@ export function LotteAppScreen() {
           </ul>
           <p className="text-xl">일반 예매 목록은 모양만 있어요.</p>
         </section>
+
+        <Link
+          href="/guestbook"
+          className="flex min-h-14 items-center justify-center self-center rounded-lg border-2 border-primary bg-card px-5 text-xl font-bold text-primary hover:bg-accent"
+        >
+          방명록 남기기
+        </Link>
 
         <button
           type="button"
