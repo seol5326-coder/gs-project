@@ -1,10 +1,11 @@
+import { createLimiter, visitorOf } from '@/lib/limit'
 import { ASK_MAX_LENGTH } from '@/lib/senior-data'
 import { GUIDE, UNKNOWN_MARK } from './guide'
-import { takeTurn } from './limit'
 
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/interactions'
 const MODEL = 'gemini-3.5-flash-lite'
 const TIMEOUT_MS = 10_000
+const takeTurn = createLimiter(5, 50)
 
 type Interaction = {
   status?: string
@@ -33,8 +34,7 @@ export async function POST(request: Request) {
     return unavailable()
   }
 
-  const who = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown'
-  if (!takeTurn(who)) return unavailable()
+  if (!takeTurn(visitorOf(request))) return unavailable()
 
   try {
     const signal = AbortSignal.timeout(TIMEOUT_MS)

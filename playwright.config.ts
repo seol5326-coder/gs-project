@@ -26,7 +26,7 @@ export default defineConfig({
         url: local,
         timeout: 120_000,
         reuseExistingServer: false,
-        // 테스트가 실제 AI 사용 한도를 쓰지 않게 키를 비운다.
-        env: { GEMINI_API_KEY: '' },
+        // 테스트가 실제 AI 사용 한도를 쓰거나 실제 방명록에 글을 남기지 않게 비운다.
+        env: { GEMINI_API_KEY: '', DATABASE_URL: '' },
       },
 })

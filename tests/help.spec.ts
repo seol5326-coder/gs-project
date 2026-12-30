@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { takeTurn } from '../app/api/ask/limit'
+import { createLimiter } from '../lib/limit'
 import { FAQS } from '../lib/senior-data'
 import { button, expect, expectText, goToZones, heading, openHome, seat, test } from './helpers'
 
@@ -79,6 +79,7 @@ test('기다리는 동안 답을 쓰고 있다고 보여준다 (A-5, A-9)', asyn
 test('한 사람은 1분에 5번, 하루 50번까지만 AI에게 묻는다', () => {
   const minute = 60_000
   const start = Date.now()
+  const takeTurn = createLimiter(5, 50)
   for (let i = 0; i < 5; i++) expect(takeTurn('가', start)).toBe(true)
   expect(takeTurn('가', start)).toBe(false)
   expect(takeTurn('나', start)).toBe(true)
