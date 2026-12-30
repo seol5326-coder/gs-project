@@ -67,7 +67,7 @@ export type AppState = SavedState & {
   history: ScreenId[]
   afterFamily: ScreenId
   /** 등록할 가족의 칸에 쓰고 있는 내용. null이면 예시 값을 보여준다. */
-  familyDraft: Person | null
+  familyDraft: FamilyMember | null
   gameId: string | null
   count: 1 | 2 | null
   zone: ZoneId | null
@@ -123,7 +123,7 @@ function cleanPerson(person: Partial<Person> | null | undefined, example: Person
   return { name: name || example.name, phone: isPhone(phone) ? formatPhone(phone) : example.phone }
 }
 
-/** 다음에 등록할 가족. 관계는 예시를 쓴다. 2명이 찼으면 없다. */
+/** 다음에 등록할 가족. 고치기 전의 예시 값이다. 2명이 찼으면 없다. */
 export function nextFamily(family: FamilyMember[]) {
   if (family.length >= MAX_FAMILY) return undefined
   return FAMILY_CANDIDATES.find((c) => !family.some((f) => f.id === c.id))
@@ -307,6 +307,7 @@ function useSeniorState() {
             ...s,
             registration: 'done',
             family: known || s.family.length >= MAX_FAMILY ? s.family : [...s.family, applicant],
+            familyDraft: null,
             viewMode: 'family',
             overlay: { kind: 'proxyAgreed' },
           }
@@ -314,16 +315,16 @@ function useSeniorState() {
       finishProxy: () =>
         setState((s) => ({ ...s, overlay: null, screen: '5', history: ['1', '2'] })),
 
-      setFamilyDraft: (change: Partial<Person>) =>
+      setFamilyDraft: (change: Partial<Person & Pick<FamilyMember, 'relation'>>) =>
         setState((s) => {
           const draft = s.familyDraft ?? nextFamily(s.family)
-          return draft ? { ...s, familyDraft: { name: draft.name, phone: draft.phone, ...change } } : s
+          return draft ? { ...s, familyDraft: { ...draft, ...change } } : s
         }),
       addFamily: () =>
         setState((s) => {
           const example = nextFamily(s.family)
           if (!example) return s
-          const member = { ...example, ...cleanPerson(s.familyDraft, example) }
+          const member = { ...(s.familyDraft ?? example), ...cleanPerson(s.familyDraft, example) }
           return {
             ...s,
             familyDraft: null,

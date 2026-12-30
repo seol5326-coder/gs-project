@@ -29,9 +29,12 @@ export type Game = {
   ticketOpenLabel: string
 }
 
+export const RELATIONS = ['딸', '아들', '사위', '며느리', '손자', '손녀'] as const
+export type Relation = (typeof RELATIONS)[number]
+
 export type FamilyMember = {
   id: string
-  relation: '딸' | '아들'
+  relation: Relation
   name: string
   phone: string
 }

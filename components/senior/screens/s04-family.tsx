@@ -1,7 +1,8 @@
 'use client'
 
 import { UserPlus } from 'lucide-react'
-import { MAX_FAMILY } from '@/lib/senior-data'
+import { MAX_FAMILY, RELATIONS } from '@/lib/senior-data'
+import { cn } from '@/lib/utils'
 import { GiveArt } from '../art'
 import { PersonForm } from '../person-form'
 import { nextFamily, useSenior } from '../store'
@@ -20,6 +21,7 @@ function Panel({ item, line, desc }: { item: 'ball' | 'ticket'; line: string; de
 export function FamilyScreen() {
   const { state, actions } = useSenior()
   const next = nextFamily(state.family)
+  const draft = state.familyDraft ?? next
   const full = state.family.length >= MAX_FAMILY
 
   return (
@@ -67,7 +69,7 @@ export function FamilyScreen() {
         </section>
       )}
 
-      {next && (
+      {next && draft && (
         <section aria-labelledby="candidate" className="flex flex-col gap-3 rounded-2xl border-2 border-primary bg-card p-4">
           <div className="flex items-center gap-2">
             <h2 id="candidate" className="text-xl font-bold">
@@ -75,14 +77,37 @@ export function FamilyScreen() {
             </h2>
             <ExampleTag />
           </div>
-          <dl className="flex gap-3 text-xl">
-            <dt className="font-bold">관계</dt>
-            <dd>{next.relation}</dd>
-          </dl>
+          <fieldset>
+            <legend className="mb-2 text-xl font-bold">관계</legend>
+            <div className="grid grid-cols-2 gap-2">
+              {RELATIONS.map((relation) => {
+                const active = draft.relation === relation
+                return (
+                  <label
+                    key={relation}
+                    className={cn(
+                      'flex min-h-14 cursor-pointer items-center gap-2 rounded-lg border-2 px-3 py-2 text-xl font-bold text-primary',
+                      active ? 'border-primary bg-accent' : 'border-edge bg-card',
+                    )}
+                  >
+                    <input
+                      type="radio"
+                      name="relation"
+                      value={relation}
+                      checked={active}
+                      onChange={() => actions.setFamilyDraft({ relation })}
+                      className="size-6 shrink-0 accent-primary"
+                    />
+                    {relation}
+                  </label>
+                )
+              })}
+            </div>
+          </fieldset>
           <PersonForm
             key={next.id}
             id="family"
-            value={state.familyDraft ?? next}
+            value={draft}
             example={next}
             onChange={actions.setFamilyDraft}
             phoneLabel="휴대폰"
