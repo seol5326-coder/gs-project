@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import {
   button, expect, expectReadable, expectText, goToZones, openHome, pay, pickSeats, readSaved, reopen, test, ticketRow, viewAs,
 } from './helpers'
@@ -53,11 +54,45 @@ test('가족의 이름이나 전화번호가 모자라면 등록하지 않고 �
   expect((await readSaved(page)).family).toEqual([])
 })
 
+test('가족의 관계를 여섯 가지 중에서 고르고, 고른 관계가 표까지 이어진다', async ({ page }) => {
+  await openHome(page)
+  await button(page, '가족 등록').click()
+  for (const relation of ['딸', '아들', '사위', '며느리', '손자', '손녀']) {
+    await page.getByRole('radio', { name: relation, exact: true }).check()
+  }
+  await expect(page.getByRole('radio')).toHaveCount(6)
+  await page.getByLabel('이름').fill('최하늘')
+  const { violations } = await new AxeBuilder({ page }).analyze()
+  expect(violations.map((v) => v.id)).toEqual([])
+  await button(page, '이 가족 등록하기').click()
+  await expect(page.getByText('손녀 최하늘 님을 등록했어요')).toBeVisible()
+
+  // 두 번째 가족은 예시(아들)에서 시작하고, 예시 이름을 둔 채 관계만 바꿀 수도 있다.
+  await button(page, '한 명 더 등록').click()
+  await expect(page.getByRole('radio', { name: '아들', exact: true })).toBeChecked()
+  await page.getByRole('radio', { name: '사위' }).check()
+  await button(page, '이 가족 등록하기').click()
+  await page.getByRole('dialog').getByRole('button', { name: '다 했어요' }).click()
+
+  await reopen(page)
+  expect((await readSaved(page)).family).toMatchObject([
+    { relation: '손녀', name: '최하늘' },
+    { relation: '사위', name: '김민수' },
+  ])
+  await goToZones(page, '한 명')
+  await pickSeats(page, '나', '1열 1번')
+  await page.getByRole('radio', { name: '손녀 최하늘 님' }).check()
+  await pay(page)
+  await expectText(page, '손녀 최하늘 님')
+})
+
 test('가족의 긴 이름도 좁은 화면에서 잘리지 않는다', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })
   await openHome(page)
   await button(page, '가족 등록').click()
   const name = '가나다라마바사아자차카타파하가나다라마바'
+  await expectReadable(page)
+  await page.getByRole('radio', { name: '며느리' }).check()
   await page.getByLabel('이름').fill(name)
   await button(page, '이 가족 등록하기').click()
   await expect(page.getByRole('dialog')).toContainText(name)
