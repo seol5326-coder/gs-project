@@ -119,10 +119,17 @@ function Phone() {
 }
 
 export function SeniorApp() {
+  const [showList, setShowList] = useState(false)
+
+  // 검토용: 넓은 화면에서 주소에 ?list=on을 붙일 때만 화면 바로가기를 보여준다.
+  useEffect(() => {
+    setShowList(new URLSearchParams(window.location.search).get('list') === 'on')
+  }, [])
+
   return (
     <SeniorProvider>
       <div className="flex min-h-dvh items-center justify-center gap-10 lg:bg-primary lg:p-6">
-        <Shortcuts />
+        {showList && <Shortcuts />}
         <Phone />
       </div>
     </SeniorProvider>
