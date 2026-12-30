@@ -68,6 +68,18 @@ export const TODAY_LABEL = '6월 8일 (월)'
 
 export const SENIOR = { name: '김순자', birth: '1956년 3월 1일', phone: '010-0000-0000' }
 
+export const SENIOR_NAME_MAX = 20
+
+const digitsOf = (phone: string) => phone.replace(/\D/g, '')
+
+export const isPhone = (phone: string) => /^0\d{8,10}$/.test(digitsOf(phone))
+
+/** 010-0000-0000처럼 줄표를 넣는다. 전화번호가 아니면 그대로 둔다. */
+export function formatPhone(phone: string) {
+  if (!isPhone(phone)) return phone
+  return digitsOf(phone).replace(/^(02|\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3')
+}
+
 export const FAMILY_CANDIDATES: FamilyMember[] = [
   { id: 'daughter', relation: '딸', name: '김지은', phone: '010-0000-0001' },
   { id: 'son', relation: '아들', name: '김민수', phone: '010-0000-0002' },

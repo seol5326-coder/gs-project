@@ -1,7 +1,7 @@
 'use client'
 
 import { CircleCheck } from 'lucide-react'
-import { SENIOR, getGame, seatsLabel, won } from '@/lib/senior-data'
+import { getGame, seatsLabel, won } from '@/lib/senior-data'
 import { CheerArt } from '../art'
 import { recipientLabel, ticketsLabel, useSenior } from '../store'
 import { BigButton, GameLine, InfoList, MemeCard, ScreenBody, ScreenTitle } from '../ui'
@@ -40,7 +40,7 @@ export function DoneScreen() {
           { label: '자리', value: seatsLabel(ticket.zone, ticket.seats) },
           { label: '표', value: ticketsLabel(ticket.count) },
           { label: '낸 돈', value: `${won(ticket.total)} (예시)` },
-          { label: '표 받을 사람', value: recipientLabel(ticket.recipientId, state.family, SENIOR.name) },
+          { label: '표 받을 사람', value: recipientLabel(ticket.recipientId, state.family, state.senior.name) },
         ]}
       />
 

@@ -41,8 +41,11 @@ test('가족이 대신 신청하면 동의한 뒤에만 예매할 수 있다 (R-
   await openHome(page, null)
   await button(page, '표 예매하기').click()
   await button(page, '가족이 대신 신청하기').click()
-  await expectText(page, '김순자', '1956년 3월 1일', '010-0000-0000', '2명까지')
+  await expect(page.getByLabel('이름')).toHaveValue('김순자')
+  await expect(page.getByLabel('전화번호')).toHaveValue('010-0000-0000')
+  await expectText(page, '1956년 3월 1일', '2명까지')
   await button(page, '내 휴대폰으로 본인인증').click()
+  await expectText(page, '김순자', '010-0000-0000')
 
   const waiting = '동의를 기다리고 있어요'
   await expectText(page, waiting)

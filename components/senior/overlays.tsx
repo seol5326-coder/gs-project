@@ -1,6 +1,6 @@
 'use client'
 
-import { MAX_FAMILY, PHONE_HOURS, PHONE_WEEKEND, SENIOR, getGame } from '@/lib/senior-data'
+import { MAX_FAMILY, PHONE_HOURS, PHONE_WEEKEND, getGame } from '@/lib/senior-data'
 import {
   BagArt,
   FamilyAddedArt,
@@ -129,7 +129,7 @@ export function OverlayLayer() {
           <NoticeCard
             art={<MaegiArt mood="cheer" className={NOTICE_ART} />}
             meme="효도하러 왔나! 표는 니가 끊어라."
-            plain={`지금 ${SENIOR.name} 님 대신 예매하고 있어요`}
+            plain={`지금 ${state.senior.name} 님 대신 예매하고 있어요`}
           />
         </Backdrop>
       )
@@ -153,7 +153,7 @@ export function OverlayLayer() {
           <NoticeCard
             titleIsPlain
             meme="부모님이 동의했어요"
-            plain={`${SENIOR.name} 님의 시니어 등록을 마쳤어요`}
+            plain={`${state.senior.name} 님의 시니어 등록을 마쳤어요`}
           >
             <BigButton autoFocus onClick={actions.finishProxy}>
               경기 고르러 가기

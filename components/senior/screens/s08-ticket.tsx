@@ -1,7 +1,7 @@
 'use client'
 
 import { ArrowDown, CalendarDays, MapPin } from 'lucide-react'
-import { SENIOR, getGame, seatLabel } from '@/lib/senior-data'
+import { getGame, seatLabel } from '@/lib/senior-data'
 import { recipientLabel, useSenior } from '../store'
 import { Badge, BigButton, DemoBox, Maegi, ScreenBody, ScreenTitle } from '../ui'
 
@@ -100,7 +100,7 @@ export function TicketScreen() {
   const ready = state.within24h
   const forFamily = ticket.recipientId !== 'self'
   const viewerIsRecipient = forFamily === (state.viewMode === 'family')
-  const recipient = recipientLabel(ticket.recipientId, state.family, SENIOR.name)
+  const recipient = recipientLabel(ticket.recipientId, state.family, state.senior.name)
 
   return (
     <ScreenBody>
