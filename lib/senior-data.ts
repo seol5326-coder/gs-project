@@ -68,7 +68,10 @@ export const TODAY_LABEL = '6월 8일 (월)'
 
 export const SENIOR = { name: '김순자', birth: '1956년 3월 1일', phone: '010-0000-0000' }
 
-export const SENIOR_NAME_MAX = 20
+/** 등록 화면에서 고쳐 쓸 수 있는 정보 */
+export type Person = { name: string; phone: string }
+
+export const NAME_MAX = 20
 
 const digitsOf = (phone: string) => phone.replace(/\D/g, '')
 

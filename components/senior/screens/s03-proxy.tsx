@@ -1,8 +1,9 @@
 'use client'
 
+import { ShieldCheck } from 'lucide-react'
 import { SENIOR } from '@/lib/senior-data'
 import { CallArt } from '../art'
-import { SeniorForm } from '../senior-form'
+import { PersonForm } from '../person-form'
 import { useSenior } from '../store'
 import { BigButton, DemoBox, ExampleTag, InfoList, MemeCard, ScreenBody, ScreenTitle } from '../ui'
 
@@ -36,15 +37,23 @@ export function ProxyScreen() {
 
       {state.registration === 'none' && (
         <>
-          <SeniorForm
+          <PersonForm
+            id="senior"
+            value={state.senior}
+            example={SENIOR}
+            onChange={actions.setSenior}
             phoneLabel="전화번호"
-            submitLabel="내 휴대폰으로 본인인증 하기"
+            submitLabel={
+              <>
+                <ShieldCheck aria-hidden="true" />내 휴대폰으로 본인인증 하기
+              </>
+            }
             onSubmit={actions.applyByFamily}
           >
             <p className="text-xl leading-relaxed">
               신청하면 상담원이 부모님께 전화해요. <strong>부모님이 동의해야 등록이 끝나요</strong>
             </p>
-          </SeniorForm>
+          </PersonForm>
           <p className="text-center text-xl">시제품이라 전화는 걸리지 않아요</p>
         </>
       )}
