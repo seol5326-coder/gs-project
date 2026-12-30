@@ -1,9 +1,9 @@
 'use client'
 
 import { GENERAL_GAMES } from '@/lib/senior-data'
-import { SCOREBOARD_EDGE } from '../ascii'
+import { StadiumArt } from '../art'
 import { useSenior } from '../store'
-import { Ascii, ExampleTag } from '../ui'
+import { ExampleTag } from '../ui'
 
 export function LotteAppScreen() {
   const { actions } = useSenior()
@@ -19,11 +19,15 @@ export function LotteAppScreen() {
         대학 과제용 시제품이며 롯데자이언츠의 공식 서비스가 아닙니다
       </p>
 
-      <figure data-meme className="flex flex-col items-center gap-2 bg-primary px-4 py-7 text-center text-primary-foreground">
-        <Ascii art={SCOREBOARD_EDGE} className="text-xl text-accent" />
-        <p className="text-[132px] font-black leading-none tracking-tighter">마!</p>
-        <Ascii art={SCOREBOARD_EDGE} className="text-xl text-accent" />
-        <figcaption className="text-2xl font-black">표 끊기, 뭐 이리 어렵노!</figcaption>
+      <figure data-meme className="relative bg-primary text-center text-primary-foreground">
+        <div className="relative aspect-[360/262] max-h-[262px] w-full overflow-hidden">
+          <StadiumArt
+            label="조명이 켜진 야간 야구장과 가득 찬 관중석"
+            className="absolute inset-0 size-full"
+          />
+          <p className="relative pt-7 text-[132px] font-black leading-none tracking-tighter">마!</p>
+        </div>
+        <figcaption className="bg-art-grass px-4 pb-3 text-2xl leading-snug font-black text-balance">표 끊기, 뭐 이리 어렵노!</figcaption>
       </figure>
 
       <div className="flex flex-col gap-6 px-5 py-6 max-[22rem]:px-4">

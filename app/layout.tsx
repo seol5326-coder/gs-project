@@ -1,18 +1,12 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Noto_Sans_KR, VT323 } from 'next/font/google'
+import { Noto_Sans_KR } from 'next/font/google'
 import './globals.css'
 
 const notoSansKr = Noto_Sans_KR({
   subsets: ['latin'],
   weight: ['400', '500', '700', '900'],
   variable: '--font-noto-kr',
-})
-
-const vt323 = VT323({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-ascii',
 })
 
 export const metadata: Metadata = {
@@ -37,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="ko" className={`bg-primary ${notoSansKr.variable} ${vt323.variable}`}>
+    <html lang="ko" className={`bg-primary ${notoSansKr.variable}`}>
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button'
 import type { Game } from '@/lib/senior-data'
 import { cn } from '@/lib/utils'
-import { maegiArt, type MaegiMood } from './ascii'
+import { MaegiArt, type MaegiItem, type MaegiMood } from './art'
 
 type BigButtonProps = React.ComponentProps<typeof Button> & {
   tone?: 'primary' | 'cta' | 'outline' | 'danger' | 'help'
@@ -27,73 +27,51 @@ export function BigButton({ tone = 'primary', className, ...props }: BigButtonPr
   )
 }
 
-export function Ascii({ art, className }: { art: string; className?: string }) {
-  return (
-    <pre
-      aria-hidden="true"
-      className={cn(
-        'font-mono text-lg leading-[1.05] whitespace-pre text-meme-foreground',
-        className,
-      )}
-    >
-      {art}
-    </pre>
-  )
+/** 짤 문구 아래의 짧은 빨간 줄 */
+export function MemeRule() {
+  return <span aria-hidden="true" className="mx-auto mt-2 block h-1 w-11 rounded-full bg-cta" />
 }
 
 export function MemeCard({
   art,
   line,
-  sub,
-  children,
-  className,
-  artClassName,
-  lineClassName,
 }: {
-  art?: string
-  line?: React.ReactNode
-  sub?: React.ReactNode
-  children?: React.ReactNode
-  className?: string
-  artClassName?: string
-  lineClassName?: string
+  art: React.ReactNode
+  line: React.ReactNode
 }) {
   return (
     <figure
       data-meme
-      className={cn(
-        'relative flex flex-col items-center gap-3 overflow-hidden rounded-2xl bg-meme px-4 py-5 text-center text-meme-foreground',
-        className,
-      )}
+      className="flex flex-col items-center gap-3 rounded-2xl bg-meme px-4 py-5 text-center text-meme-foreground"
     >
-      {art && <Ascii art={art} className={artClassName} />}
-      {children}
-      {line && (
-        <figcaption className={cn('text-pretty text-2xl font-black leading-snug', lineClassName)}>
-          {line}
-        </figcaption>
-      )}
-      {sub && <p className="text-pretty text-xl leading-relaxed">{sub}</p>}
+      {art}
+      <figcaption className="text-pretty text-2xl font-black leading-snug">
+        {line}
+        <MemeRule />
+      </figcaption>
     </figure>
   )
 }
 
 export function Maegi({
   mood = 'default',
+  item,
   say,
-  className,
 }: {
   mood?: MaegiMood
+  item?: MaegiItem
   say: React.ReactNode
-  className?: string
 }) {
   return (
-    <div className={cn('flex items-center gap-3 text-left', className)}>
-      <Ascii art={maegiArt(mood)} className="shrink-0 text-base" />
-      <p className="relative min-w-0 flex-1 rounded-2xl bg-card px-4 py-3 text-xl font-bold leading-snug text-primary before:absolute before:top-1/2 before:-left-2 before:size-4 before:-translate-y-1/2 before:rotate-45 before:bg-card">
-        <span className="sr-only">매기가 말해요: </span>
-        <span className="relative">{say}</span>
-      </p>
+    // 글자를 크게 키워 말풍선이 좁아지면 매기 아래로 내린다.
+    <div className="@container">
+      <div className="flex items-center gap-3 text-left max-[22rem]:gap-2 @max-[16rem]:flex-col">
+        <MaegiArt mood={mood} item={item} className="w-[104px] shrink-0 max-[22rem]:w-[76px]" />
+        <p className="relative min-w-0 flex-1 rounded-2xl bg-card px-3 py-3 text-xl font-bold leading-snug text-primary before:absolute before:top-1/2 before:-left-2 before:size-4 before:-translate-y-1/2 before:rotate-45 before:bg-card @max-[16rem]:w-full @max-[16rem]:before:hidden">
+          <span className="sr-only">매기가 말해요: </span>
+          <span className="relative">{say}</span>
+        </p>
+      </div>
     </div>
   )
 }

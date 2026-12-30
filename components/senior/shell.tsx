@@ -132,7 +132,7 @@ export function Shortcuts() {
                     : 'hover:bg-primary-foreground/10',
                 )}
               >
-                <span className="w-10 font-mono text-xl">[{s.id}]</span>
+                <span className="w-14 shrink-0 text-xl tabular-nums">[{s.id}]</span>
                 {s.name}
               </button>
             </li>

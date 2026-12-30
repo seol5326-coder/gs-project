@@ -2,7 +2,7 @@
 
 import { SENIOR, getGame, seatsLabel, totalFor, won } from '@/lib/senior-data'
 import { cn } from '@/lib/utils'
-import { HAPPY_FACE } from '../ascii'
+import { PraiseArt } from '../art'
 import { ticketsLabel, useSenior } from '../store'
 import { BigButton, GameLine, InfoList, MemeCard, ScreenBody, ScreenTitle } from '../ui'
 
@@ -20,9 +20,10 @@ export function ConfirmScreen() {
 
   return (
     <ScreenBody>
-      <MemeCard art={HAPPY_FACE} line="참 잘 고르셨습니더!">
-        <span className="sr-only">흐뭇하게 웃는 얼굴 그림</span>
-      </MemeCard>
+      <MemeCard
+        art={<PraiseArt label="매기가 칭찬 도장 옆에서 웃는 그림" />}
+        line="참 잘 고르셨습니더!"
+      />
 
       <ScreenTitle>맞는지 확인해 주세요</ScreenTitle>
 

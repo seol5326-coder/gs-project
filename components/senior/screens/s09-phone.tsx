@@ -21,7 +21,7 @@ export function PhoneScreen() {
             </li>
           ))}
         </ul>
-        <Maegi mood="cheer" say="여보세요, 제가 도와드리겠심더" />
+        <Maegi mood="happy" item="headset" say="여보세요, 제가 도와드리겠심더" />
       </figure>
 
       <ScreenTitle sub="자동 안내 없이 사람이 바로 받아요">상담원과 바로 연결됩니다</ScreenTitle>

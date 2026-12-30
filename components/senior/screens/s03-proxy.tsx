@@ -2,7 +2,7 @@
 
 import { ShieldCheck } from 'lucide-react'
 import { SENIOR } from '@/lib/senior-data'
-import { PHONE_CALL } from '../ascii'
+import { CallArt } from '../art'
 import { useSenior } from '../store'
 import { BigButton, DemoBox, ExampleTag, InfoList, MemeCard, ScreenBody, ScreenTitle } from '../ui'
 
@@ -11,9 +11,10 @@ export function ProxyScreen() {
 
   return (
     <ScreenBody>
-      <MemeCard art={PHONE_CALL} line="어무이, 전화 받으이소">
-        <span className="sr-only">상담원이 어머니에게 전화를 거는 그림</span>
-      </MemeCard>
+      <MemeCard
+        art={<CallArt label="자녀와 어머니가 서로 통화하는 그림" />}
+        line="어무이, 전화 받으이소"
+      />
 
       <ScreenTitle sub="한 사람이 부모님을 2명까지 신청할 수 있어요">가족이 대신 신청</ScreenTitle>
 

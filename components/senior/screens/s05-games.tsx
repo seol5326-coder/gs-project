@@ -2,10 +2,17 @@
 
 import { CircleCheck, Clock, X } from 'lucide-react'
 import { GAMES, remainingSeats } from '@/lib/senior-data'
-import { SEASONS } from '../ascii'
+import { SeasonArt } from '../art'
 import { useSenior } from '../store'
-import { Ascii, Badge, BigButton, ExampleTag, ScreenBody, ScreenTitle } from '../ui'
+import { Badge, BigButton, ExampleTag, MemeRule, ScreenBody, ScreenTitle } from '../ui'
 import { cn } from '@/lib/utils'
+
+const SEASONS = [
+  { id: 'spring', name: '봄', line: '봄데' },
+  { id: 'summer', name: '여름', line: '음..' },
+  { id: 'autumn', name: '가을', line: '내년에' },
+  { id: 'winter', name: '겨울', line: '표는?' },
+] as const
 
 export function GamesScreen() {
   const { state, actions } = useSenior()
@@ -15,17 +22,18 @@ export function GamesScreen() {
         <ul className="grid grid-cols-2 gap-2">
           {SEASONS.map((s) => (
             <li
-              key={s.season}
+              key={s.id}
               className="flex flex-col items-center gap-1 rounded-xl bg-card px-2 py-3"
             >
-              <span className="text-xl font-bold">{s.season}</span>
-              <Ascii art={s.face} className="text-3xl" />
+              <span className="text-xl font-bold">{s.name}</span>
+              <SeasonArt season={s.id} className="max-h-[84px] w-full" />
               <span className="text-xl font-black">{s.line}</span>
             </li>
           ))}
         </ul>
         <figcaption className="text-pretty text-xl font-black leading-snug">
           성적은 몰라도 직관은 사계절 제철
+          <MemeRule />
         </figcaption>
       </figure>
 

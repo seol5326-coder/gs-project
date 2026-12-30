@@ -2,6 +2,7 @@
 
 import { ChevronRight } from 'lucide-react'
 import { getGame, seatsLabel } from '@/lib/senior-data'
+import { NoTicketArt } from '../art'
 import { useSenior, type Ticket } from '../store'
 import { Badge, BigButton, ScreenBody, ScreenTitle } from '../ui'
 
@@ -15,6 +16,7 @@ export function MyTicketsScreen() {
     <ScreenBody>
       <figure data-meme className="rounded-2xl bg-meme">
         <div className="px-4 py-5 text-center text-meme-foreground">
+          {empty && <NoTicketArt label="매기가 빈 표 옆에서 우는 그림" className="mb-2 h-[130px] w-full" />}
           <p className="text-2xl font-black leading-snug text-balance">
             {empty ? '1화부터 없는 이야기' : '이것은 내가 직관러가 되기까지의 이야기다'}
           </p>

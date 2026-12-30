@@ -4,7 +4,6 @@
 
 @theme inline {
   --font-sans: var(--font-noto-kr), 'Noto Sans KR', sans-serif;
-  --font-mono: var(--font-ascii), 'VT323', ui-monospace, monospace;
 
   /* 본문 22px, 강조 26px. 휴대폰에서 직접 보고 기본값(20px, 24px)보다 키웠다. */
   --text-xl: 1.375rem;
@@ -42,6 +41,7 @@
   --color-error-foreground: var(--error-foreground);
   --color-edge: var(--edge);
   --color-line: var(--line);
+  --color-art-grass: var(--art-grass);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -88,6 +88,9 @@
   --error-foreground: #93000a;
   --edge: #6b6e76;
   --line: #c4c6cf;
+  /* 그림에만 쓴다 */
+  --art-grass: #146c2e;
+  --art-stand: #0d2f62;
 }
 
 @layer base {

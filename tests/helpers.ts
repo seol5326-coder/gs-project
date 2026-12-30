@@ -114,7 +114,7 @@ export async function viewAs(page: Page, who: '시니어' | '가족') {
   await expect(page.getByText('지금 김순자 님 대신 예매하고 있어요')).toBeHidden()
 }
 
-/** 화면 밖으로 잘린 글자와 버튼, 20px보다 작은 글자를 찾는다. 그림과 검토용 목록은 뺀다. */
+/** 화면 밖으로 잘린 글자와 버튼, 20px보다 작은 글자를 찾는다. 검토용 목록은 뺀다. */
 export async function expectReadable(page: Page) {
   const problems = await page.evaluate(() => {
     const found: string[] = []
@@ -124,7 +124,7 @@ export async function expectReadable(page: Page) {
       const node = texts.currentNode
       const parent = node.parentElement
       const text = node.textContent?.trim()
-      if (!text || !parent?.checkVisibility() || parent.closest('script, style, pre, .sr-only, next-route-announcer')) continue
+      if (!text || !parent?.checkVisibility() || parent.closest('script, style, .sr-only, next-route-announcer')) continue
       const range = document.createRange()
       range.selectNodeContents(node)
       if ([...range.getClientRects()].some(outside)) found.push(`잘린 글자: ${text}`)

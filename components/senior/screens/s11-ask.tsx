@@ -82,7 +82,7 @@ export function AskScreen() {
   return (
     <ScreenBody>
       <div data-meme className="rounded-2xl bg-meme p-4">
-        <Maegi mood="happy" say="예매가 궁금하면 편하게 물어보이소" />
+        <Maegi mood="happy" item="letter" say="예매가 궁금하면 편하게 물어보이소" />
       </div>
 
       <ScreenTitle sub="궁금한 것을 누르거나 직접 써 주세요">글자로 문의하기</ScreenTitle>

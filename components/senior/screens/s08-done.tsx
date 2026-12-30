@@ -2,7 +2,7 @@
 
 import { CircleCheck } from 'lucide-react'
 import { SENIOR, getGame, seatsLabel, won } from '@/lib/senior-data'
-import { CHEERING } from '../ascii'
+import { CheerArt } from '../art'
 import { recipientLabel, ticketsLabel, useSenior } from '../store'
 import { BigButton, GameLine, InfoList, MemeCard, ScreenBody, ScreenTitle } from '../ui'
 
@@ -22,9 +22,10 @@ export function DoneScreen() {
 
   return (
     <ScreenBody>
-      <MemeCard art={CHEERING} line="사직 간다는 게 숨긴다고 숨겨지는 것도 아니고">
-        <span className="sr-only">사람들이 만세하는 그림</span>
-      </MemeCard>
+      <MemeCard
+        art={<CheerArt label="시니어와 가족, 매기가 함께 만세하는 그림" />}
+        line="사직 간다는 게 숨긴다고 숨겨지는 것도 아니고"
+      />
 
       <ScreenTitle>
         <span className="flex items-center gap-2">

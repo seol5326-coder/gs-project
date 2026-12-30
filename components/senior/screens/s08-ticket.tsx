@@ -105,7 +105,7 @@ export function TicketScreen() {
   return (
     <ScreenBody>
       <div data-meme className="rounded-2xl bg-meme p-4">
-        <Maegi mood="serious" say={ready ? '인자 받으이소!' : '쪼매만 기다리이소.'} />
+        <Maegi mood="serious" item="ticket" say={ready ? '인자 받으이소!' : '쪼매만 기다리이소.'} />
       </div>
 
       <ScreenTitle>표 받기</ScreenTitle>

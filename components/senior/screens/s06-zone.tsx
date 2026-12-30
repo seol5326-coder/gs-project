@@ -1,9 +1,9 @@
 'use client'
 
 import { ZONES, availableSeats } from '@/lib/senior-data'
-import { FIELD } from '../ascii'
+import { FieldArt } from '../art'
 import { useSenior } from '../store'
-import { Ascii, ScreenBody, ScreenTitle } from '../ui'
+import { ScreenBody, ScreenTitle } from '../ui'
 import { cn } from '@/lib/utils'
 
 export function ZoneScreen() {
@@ -14,20 +14,11 @@ export function ZoneScreen() {
     <ScreenBody>
       <figure className="flex flex-col gap-3 rounded-2xl bg-meme p-4 text-meme-foreground">
         <figcaption data-meme className="text-center text-2xl font-black">오늘은 어느 자리가 명당일까요?</figcaption>
-        <div className="flex items-center justify-center gap-4" aria-hidden="true">
-          <div className="grid grid-cols-1 gap-1.5">
-            {ZONES.map((z) => (
-              <span
-                key={z.id}
-                className="flex h-9 w-16 items-center justify-center rounded-md bg-primary text-primary-foreground text-xl font-black"
-              >
-                {z.id}
-              </span>
-            ))}
-          </div>
-          <Ascii art={FIELD} className="text-2xl" />
-        </div>
-        <p className="sr-only">위에서 본 야구장 그림. 왼쪽 관중석에 가, 나, 다, 라 구역이 차례로 있어요.</p>
+        <FieldArt
+          zones={ZONES.map((z) => z.id)}
+          label="위에서 본 야구장 그림. 왼쪽 3루 쪽 관중석에 가, 나, 다, 라 구역이 차례로 있어요."
+          className="max-h-[190px] w-full"
+        />
         <p className="text-center text-xl">구역 위치는 예시예요</p>
       </figure>
 
