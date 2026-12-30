@@ -1,12 +1,14 @@
 'use client'
 
+import { ShieldCheck } from 'lucide-react'
+import { SENIOR } from '@/lib/senior-data'
 import { PressArt } from '../art'
-import { SeniorForm } from '../senior-form'
+import { PersonForm } from '../person-form'
 import { useSenior } from '../store'
 import { BigButton, ExampleTag, MemeCard, ScreenBody, ScreenTitle } from '../ui'
 
 export function RegisterScreen() {
-  const { actions } = useSenior()
+  const { state, actions } = useSenior()
   return (
     <ScreenBody>
       <MemeCard
@@ -24,9 +26,18 @@ export function RegisterScreen() {
         <p className="text-xl font-bold">등록할 분</p>
         <ExampleTag />
       </div>
-      <SeniorForm
+      <PersonForm
+        id="senior"
+        value={state.senior}
+        example={SENIOR}
+        onChange={actions.setSenior}
         phoneLabel="휴대폰"
-        submitLabel="휴대폰 본인인증 하기"
+        submitLabel={
+          <>
+            <ShieldCheck aria-hidden="true" />
+            휴대폰 본인인증 하기
+          </>
+        }
         onSubmit={actions.completeRegistration}
       />
 

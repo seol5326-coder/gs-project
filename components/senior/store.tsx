@@ -13,6 +13,7 @@ import {
   isPhone,
   totalFor,
   type FamilyMember,
+  type Person,
   type ScreenId,
   type ZoneId,
 } from '@/lib/senior-data'
@@ -50,7 +51,7 @@ export type Registration = 'none' | 'waiting' | 'done'
 type SavedState = {
   registration: Registration
   /** 등록 화면에서 고칠 수 있다. 처음에는 예시 값이다. */
-  senior: { name: string; phone: string }
+  senior: Person
   family: FamilyMember[]
   viewMode: 'senior' | 'family'
   tickets: Ticket[]
@@ -65,6 +66,8 @@ export type AppState = SavedState & {
   screen: ScreenId
   history: ScreenId[]
   afterFamily: ScreenId
+  /** 등록할 가족의 칸에 쓰고 있는 내용. null이면 예시 값을 보여준다. */
+  familyDraft: Person | null
   gameId: string | null
   count: 1 | 2 | null
   zone: ZoneId | null
@@ -82,6 +85,7 @@ const INITIAL: AppState = {
   family: [],
   viewMode: 'senior',
   afterFamily: '5',
+  familyDraft: null,
   gameId: null,
   count: null,
   zone: null,
@@ -113,17 +117,23 @@ function isReadableTicket(t: Ticket | null) {
 }
 
 /** 비워 두었거나 쓰다 만 값은 예시로 되돌린다. 매표소 등록처럼 입력을 확인하지 않는 길도 있다. */
-function cleanSenior(senior: Partial<SavedState['senior']> | undefined): SavedState['senior'] {
-  const name = typeof senior?.name === 'string' ? senior.name.trim() : ''
-  const phone = typeof senior?.phone === 'string' ? senior.phone : ''
-  return { name: name || SENIOR.name, phone: isPhone(phone) ? formatPhone(phone) : SENIOR.phone }
+function cleanPerson(person: Partial<Person> | null | undefined, example: Person): Person {
+  const name = typeof person?.name === 'string' ? person.name.trim() : ''
+  const phone = typeof person?.phone === 'string' ? person.phone : ''
+  return { name: name || example.name, phone: isPhone(phone) ? formatPhone(phone) : example.phone }
+}
+
+/** 다음에 등록할 가족. 관계는 예시를 쓴다. 2명이 찼으면 없다. */
+export function nextFamily(family: FamilyMember[]) {
+  if (family.length >= MAX_FAMILY) return undefined
+  return FAMILY_CANDIDATES.find((c) => !family.some((f) => f.id === c.id))
 }
 
 function readSaved(): Partial<SavedState> {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as SavedState | null
     if (!saved || !Array.isArray(saved.family) || !Array.isArray(saved.tickets)) return {}
-    return { ...saved, senior: cleanSenior(saved.senior), tickets: saved.tickets.filter(isReadableTicket) }
+    return { ...saved, senior: cleanPerson(saved.senior, SENIOR), tickets: saved.tickets.filter(isReadableTicket) }
   } catch {
     return {}
   }
@@ -182,7 +192,7 @@ function prepareFor(s: AppState, to: ScreenId): AppState {
   const bookingFlow: ScreenId[] = ['5', '6-1', '6-2', '6-3', '7', '8', '8-1', '8-2']
   if (bookingFlow.includes(to)) {
     next.registration = 'done'
-    next.senior = cleanSenior(next.senior)
+    next.senior = cleanPerson(next.senior, SENIOR)
     if (next.family.length === 0) next.viewMode = 'senior'
   }
   if (['6-1', '6-2', '6-3', '7'].includes(to)) next.gameId ??= OPEN_GAME_ID
@@ -266,12 +276,12 @@ function useSeniorState() {
           return goTo({ ...s, afterFamily: '2' }, to)
         }),
 
-      setSenior: (change: Partial<SavedState['senior']>) =>
+      setSenior: (change: Partial<Person>) =>
         setState((s) => ({ ...s, senior: { ...s.senior, ...change } })),
       completeRegistration: () =>
         setState((s) => ({
           ...s,
-          senior: cleanSenior(s.senior),
+          senior: cleanPerson(s.senior, SENIOR),
           registration: 'done',
           overlay: { kind: 'registered' },
         })),
@@ -280,7 +290,7 @@ function useSeniorState() {
       demoRegister: () =>
         setState((s) => ({
           ...s,
-          senior: cleanSenior(s.senior),
+          senior: cleanPerson(s.senior, SENIOR),
           registration: 'done',
           afterFamily: '5',
           screen: '4',
@@ -288,7 +298,7 @@ function useSeniorState() {
         })),
 
       applyByFamily: () =>
-        setState((s) => ({ ...s, senior: cleanSenior(s.senior), registration: 'waiting' })),
+        setState((s) => ({ ...s, senior: cleanPerson(s.senior, SENIOR), registration: 'waiting' })),
       agreeByPhone: () =>
         setState((s) => {
           const applicant = FAMILY_CANDIDATES[0]
@@ -304,13 +314,19 @@ function useSeniorState() {
       finishProxy: () =>
         setState((s) => ({ ...s, overlay: null, screen: '5', history: ['1', '2'] })),
 
+      setFamilyDraft: (change: Partial<Person>) =>
+        setState((s) => {
+          const draft = s.familyDraft ?? nextFamily(s.family)
+          return draft ? { ...s, familyDraft: { name: draft.name, phone: draft.phone, ...change } } : s
+        }),
       addFamily: () =>
         setState((s) => {
-          if (s.family.length >= MAX_FAMILY) return s
-          const member = FAMILY_CANDIDATES.find((c) => !s.family.some((f) => f.id === c.id))
-          if (!member) return s
+          const example = nextFamily(s.family)
+          if (!example) return s
+          const member = { ...example, ...cleanPerson(s.familyDraft, example) }
           return {
             ...s,
+            familyDraft: null,
             family: [...s.family, member],
             overlay: { kind: 'familyAdded', member },
           }
@@ -319,6 +335,7 @@ function useSeniorState() {
         setState((s) => ({
           ...s,
           family: s.family.filter((f) => f.id !== id),
+          familyDraft: null,
           recipientId: s.recipientId === id ? 'self' : s.recipientId,
           tickets: s.tickets.map((t) => (t.recipientId === id ? { ...t, recipientId: 'self' } : t)),
           viewMode: s.family.length <= 1 ? 'senior' : s.viewMode,

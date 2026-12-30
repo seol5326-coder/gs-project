@@ -1,9 +1,10 @@
 'use client'
 
 import { UserPlus } from 'lucide-react'
-import { FAMILY_CANDIDATES, MAX_FAMILY } from '@/lib/senior-data'
+import { MAX_FAMILY } from '@/lib/senior-data'
 import { GiveArt } from '../art'
-import { useSenior } from '../store'
+import { PersonForm } from '../person-form'
+import { nextFamily, useSenior } from '../store'
 import { BigButton, ExampleTag, ScreenBody, ScreenTitle } from '../ui'
 
 function Panel({ item, line, desc }: { item: 'ball' | 'ticket'; line: string; desc: string }) {
@@ -18,7 +19,7 @@ function Panel({ item, line, desc }: { item: 'ball' | 'ticket'; line: string; de
 
 export function FamilyScreen() {
   const { state, actions } = useSenior()
-  const next = FAMILY_CANDIDATES.find((c) => !state.family.some((f) => f.id === c.id))
+  const next = nextFamily(state.family)
   const full = state.family.length >= MAX_FAMILY
 
   return (
@@ -43,7 +44,7 @@ export function FamilyScreen() {
                 key={f.id}
                 className="flex items-center justify-between gap-3 rounded-2xl border-2 border-primary bg-card px-4 py-3"
               >
-                <div className="flex flex-col">
+                <div className="flex min-w-0 flex-col [overflow-wrap:anywhere]">
                   <span className="text-xl font-bold">
                     {f.relation} {f.name}
                   </span>
@@ -66,7 +67,7 @@ export function FamilyScreen() {
         </section>
       )}
 
-      {next && !full && (
+      {next && (
         <section aria-labelledby="candidate" className="flex flex-col gap-3 rounded-2xl border-2 border-primary bg-card p-4">
           <div className="flex items-center gap-2">
             <h2 id="candidate" className="text-xl font-bold">
@@ -74,23 +75,24 @@ export function FamilyScreen() {
             </h2>
             <ExampleTag />
           </div>
-          <dl className="flex flex-col gap-1 text-xl">
-            <div className="flex gap-3">
-              <dt className="w-16 font-bold text-primary">관계</dt>
-              <dd>{next.relation}</dd>
-            </div>
-            <div className="flex gap-3">
-              <dt className="w-16 font-bold text-primary">이름</dt>
-              <dd>{next.name}</dd>
-            </div>
-            <div className="flex gap-3">
-              <dt className="w-16 font-bold text-primary">휴대폰</dt>
-              <dd>{next.phone}</dd>
-            </div>
+          <dl className="flex gap-3 text-xl">
+            <dt className="font-bold">관계</dt>
+            <dd>{next.relation}</dd>
           </dl>
-          <BigButton onClick={actions.addFamily}>
-            <UserPlus aria-hidden="true" />이 가족 등록하기
-          </BigButton>
+          <PersonForm
+            key={next.id}
+            id="family"
+            value={state.familyDraft ?? next}
+            example={next}
+            onChange={actions.setFamilyDraft}
+            phoneLabel="휴대폰"
+            submitLabel={
+              <>
+                <UserPlus aria-hidden="true" />이 가족 등록하기
+              </>
+            }
+            onSubmit={actions.addFamily}
+          />
         </section>
       )}
 
