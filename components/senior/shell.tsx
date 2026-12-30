@@ -24,7 +24,10 @@ export function TopNav() {
         <span className="mx-auto rounded-full border border-primary-foreground/70 px-2.5 text-[1.25rem] font-bold max-[19rem]:order-last">시제품</span>
         <button
           type="button"
-          onClick={actions.home}
+          // 빠르게 두 번 눌러도 홈을 지나쳐 맨 앞 화면으로 가지 않게 한다.
+          onClick={(e) => {
+            if (e.detail < 2) actions.home()
+          }}
           className="flex min-h-14 items-center gap-1 rounded-lg border-2 border-primary-foreground px-2.5 text-xl font-bold hover:bg-primary-foreground/10"
         >
           <House aria-hidden="true" className="size-5 max-[22rem]:hidden" />

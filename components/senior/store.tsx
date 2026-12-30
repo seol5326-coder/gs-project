@@ -214,7 +214,13 @@ function useSeniorState() {
           const prev = history.pop() as ScreenId
           return { ...s, screen: prev, history }
         }),
-      home: () => setState((s) => ({ ...s, screen: '2', history: ['1'], overlay: null })),
+      // 이미 홈(화면 2)이면 맨 앞 화면으로 간다. 눌러도 그대로면 고장처럼 보인다.
+      home: () =>
+        setState((s) =>
+          s.screen === '2'
+            ? { ...s, screen: '1', history: [], overlay: null }
+            : { ...s, screen: '2', history: ['1'], overlay: null },
+        ),
       jump: (to: ScreenId) => {
         if (timer.current) clearTimeout(timer.current)
         setState((s) => {
