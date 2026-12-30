@@ -47,12 +47,12 @@ function NoticeCard({
   titleIsPlain?: boolean
 }) {
   return (
-    <div className="flex w-full flex-col gap-4 overflow-hidden rounded-3xl border-4 border-primary bg-card">
+    <div className="flex w-full flex-col gap-4 overflow-hidden rounded-3xl border-2 border-primary bg-card">
       <p
         data-meme={titleIsPlain ? undefined : true}
         className={cn(
           'px-5 py-6 text-center text-2xl font-black leading-snug text-balance',
-          tone === 'danger' ? 'bg-destructive text-primary-foreground' : 'bg-meme text-meme-foreground',
+          tone === 'danger' ? 'bg-error text-error-foreground' : 'bg-meme text-meme-foreground',
         )}
       >
         {meme}
@@ -68,7 +68,7 @@ function NoticeCard({
 
 function QueueNotice() {
   return (
-    <div className="flex w-full flex-col items-center gap-4 rounded-3xl border-4 border-primary bg-card px-5 py-8 text-center">
+    <div className="flex w-full flex-col items-center gap-4 rounded-3xl border-2 border-primary bg-card px-5 py-8 text-center">
       <p data-meme className="text-xl font-bold">앞에 기다리는 사람</p>
       <p data-meme className="flex flex-col items-center gap-1">
         <span className="queue-strike text-4xl font-black text-foreground" aria-hidden="true">
@@ -86,8 +86,8 @@ function QueueNotice() {
 
 function BagNotice() {
   return (
-    <div className="flex w-full flex-col items-center gap-4 rounded-3xl border-4 border-primary bg-meme px-5 py-8 text-center text-meme-foreground">
-      <div data-meme className="relative h-40 w-52" aria-hidden="true">
+    <div className="flex w-full flex-col items-center gap-4 rounded-3xl border-2 border-primary bg-meme px-5 py-8 text-center text-meme-foreground">
+      <div data-meme className="relative h-52 w-52" aria-hidden="true">
         {BAG_STAGES.map((stage, i) => (
           <div key={i} className={cn('absolute inset-x-0 bottom-0 flex justify-center', `bag-stage-${i + 1}`)}>
             <Ascii art={stage} className="text-2xl" />

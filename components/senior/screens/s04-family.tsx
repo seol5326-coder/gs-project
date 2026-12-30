@@ -8,7 +8,7 @@ import { Ascii, BigButton, ExampleTag, ScreenBody, ScreenTitle } from '../ui'
 
 function Panel({ art, line, desc }: { art: string; line: string; desc: string }) {
   return (
-    <div className="flex flex-1 flex-col items-center gap-2 rounded-xl border-2 border-meme-foreground/60 px-2 py-3">
+    <div className="flex flex-1 flex-col items-center gap-2 rounded-xl bg-card px-2 py-3">
       <Ascii art={art} className="text-base" />
       <p className="text-xl font-black">{line}</p>
       <p className="sr-only">{desc}</p>
@@ -52,7 +52,7 @@ export function FamilyScreen() {
                 <button
                   type="button"
                   onClick={() => actions.removeFamily(f.id)}
-                  className="min-h-14 shrink-0 rounded-xl border-2 border-destructive px-4 text-xl font-bold text-destructive"
+                  className="min-h-14 shrink-0 rounded-lg border-2 border-destructive px-4 text-xl font-bold text-destructive"
                 >
                   지우기
                   <span className="sr-only">

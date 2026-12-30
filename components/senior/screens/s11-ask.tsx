@@ -115,7 +115,7 @@ export function AskScreen() {
               <p className="text-xl leading-relaxed">지금은 상담 시간이 아니에요. {PHONE_NEXT}</p>
             )}
             {answer.needPhone && (
-              <BigButton tone="accent" onClick={actions.openPhone}>
+              <BigButton tone="help" onClick={actions.openPhone}>
                 <Phone aria-hidden="true" />
                 전화 도움
               </BigButton>
@@ -134,7 +134,7 @@ export function AskScreen() {
         <label htmlFor="ask-input" className="text-xl font-bold">
           직접 물어보기
         </label>
-        <p id="ask-note" className="rounded-2xl border-2 border-dashed border-foreground p-3 text-xl leading-relaxed">
+        <p id="ask-note" className="rounded-2xl bg-notice p-3 text-xl leading-relaxed text-notice-foreground">
           AI가 답해요. 틀릴 수 있어요. 이름이나 전화번호는 쓰지 마세요
         </p>
         <input
@@ -146,7 +146,7 @@ export function AskScreen() {
           aria-describedby="ask-note"
           onChange={(e) => setDraft(e.target.value)}
           placeholder="여기에 써 주세요"
-          className="min-h-14 w-full rounded-2xl border-2 border-primary bg-card px-4 text-xl placeholder:text-foreground/70"
+          className="min-h-14 w-full rounded-lg border-2 border-primary bg-card px-4 text-xl placeholder:text-muted-foreground"
         />
         <BigButton type="submit" disabled={waiting || !draft.trim()}>
           물어보기

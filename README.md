@@ -10,4 +10,4 @@
 
 pnpm이 없으면 `npm run dev`, `npm test`처럼 써도 된다. 테스트에는 컴퓨터에 설치된 Chrome을 쓴다.
 
-문서: [PRD](docs/senior-booking-prd.md) · [개발 계획](docs/senior-booking-development-plan.md) · [작업 로그](docs/senior-booking-work-log.md)
+문서: [PRD](docs/senior-booking-prd.md) · [디자인](docs/senior-booking-design.md) · [개발 계획](docs/senior-booking-development-plan.md) · [작업 로그](docs/senior-booking-work-log.md)

@@ -19,7 +19,7 @@ export function ZoneScreen() {
             {ZONES.map((z) => (
               <span
                 key={z.id}
-                className="flex h-9 w-16 items-center justify-center rounded-md border-2 border-meme-foreground text-xl font-black"
+                className="flex h-9 w-16 items-center justify-center rounded-md bg-primary text-primary-foreground text-xl font-black"
               >
                 {z.id}
               </span>
@@ -46,14 +46,14 @@ export function ZoneScreen() {
               disabled={short}
               onClick={() => actions.chooseZone(z.id)}
               className={cn(
-                'flex min-h-28 flex-col items-center justify-center gap-1 rounded-2xl border-2 px-2 py-3',
+                'flex min-h-28 flex-col items-center justify-center gap-2 rounded-2xl border-2 px-2 py-3',
                 short
-                  ? 'border-dashed border-foreground bg-background text-foreground'
-                  : 'border-primary bg-primary text-primary-foreground hover:bg-primary/90',
+                  ? 'border-dashed border-edge bg-muted text-muted-foreground'
+                  : 'border-primary bg-card text-primary hover:bg-accent',
               )}
             >
               <span className="text-3xl font-black">{z.id}구역</span>
-              <span className="text-xl">{short ? '자리가 모자라요' : `남은 자리 ${left}석`}</span>
+              <span className={cn('rounded-lg px-1.5 text-[1.25rem] font-bold tracking-tight', !short && 'bg-success text-success-foreground')}>{short ? '자리가 모자라요' : `남은 자리 ${left}석`}</span>
             </button>
           )
         })}

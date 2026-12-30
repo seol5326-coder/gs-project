@@ -28,7 +28,7 @@ export const viewport: Viewport = {
   // 자판이 올라오면 화면 높이를 줄여, 본문을 끝까지 넘겨볼 수 있게 한다.
   interactiveWidget: 'resizes-content',
   colorScheme: 'light',
-  themeColor: '#0B2147',
+  themeColor: '#041E42',
 }
 
 export default function RootLayout({

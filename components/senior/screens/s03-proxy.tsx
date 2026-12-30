@@ -43,7 +43,7 @@ export function ProxyScreen() {
 
       {state.registration === 'waiting' && (
         <>
-          <div role="status" className="flex flex-col gap-2 rounded-2xl bg-accent p-4 text-accent-foreground">
+          <div role="status" className="flex flex-col gap-2 rounded-2xl bg-notice p-4 text-notice-foreground">
             <p className="text-2xl font-black">동의를 기다리고 있어요</p>
             <p className="text-xl leading-relaxed">
               부모님이 전화로 동의하면 등록이 끝나요. 그 전에는 예매할 수 없어요

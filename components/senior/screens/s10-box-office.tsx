@@ -31,7 +31,7 @@ export function BoxOfficeScreen() {
         <p className="text-xl leading-relaxed">
           앱에서 남은 자리와 당일에 취소된 자리를 65세 이상 시니어에게 팔아요
         </p>
-        <p className="rounded-xl bg-accent px-3 py-2 text-xl font-bold text-accent-foreground">
+        <p className="rounded-lg bg-notice px-3 py-2 text-xl font-bold text-notice-foreground">
           남은 자리가 없을 수도 있어요
         </p>
       </section>

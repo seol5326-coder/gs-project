@@ -36,7 +36,7 @@ export function RegisterScreen() {
         휴대폰 본인인증 하기
       </BigButton>
 
-      <div className="flex flex-col gap-3 rounded-2xl border-2 border-dashed border-foreground bg-card p-4">
+      <div className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-4">
         <p className="text-xl leading-relaxed">인증이 어려우면 매표소에서 신분증으로 등록하세요</p>
         <BigButton tone="outline" onClick={() => actions.go('10')}>
           매표소 안내 보기
